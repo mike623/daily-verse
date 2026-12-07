@@ -14,11 +14,11 @@ Bilingual daily scripture reflection site served on [`https://verse.namike.me/`]
 - `design/logo/` — Dawn-Scripture logo mark, favicon, and PWA icon sources with the preview sheet.
 - `skills/daily-verse-site-publishing/` — Agent skill describing the daily publishing, copy, and accessibility rules.
 - `skills/humanizer/` — Third-party writing skill ([blader/humanizer](https://github.com/blader/humanizer), MIT, see its `LICENSE`) used for the copy pass.
-- `worker/` — Cloudflare Worker (`daily-verse-proxy`) bound to `verse.namike.me` (`custom_domain: true`). Serves the repo root as static assets (`assets.directory: ".."`); `.assetsignore` keeps `scripts/`, `skills/`, `design/`, `worker/` and the like unpublished. Worker code only runs on asset misses (old `/YYYY/MM/DD/` redirects, 404).
+- `worker/` — Cloudflare Worker (`daily-verse-proxy`) bound to `verse.namike.me` (`custom_domain: true`). Serves the repo root as static assets (`wrangler.jsonc` at repo root, `assets.directory: "."`); `.assetsignore` keeps `scripts/`, `skills/`, `design/`, `worker/` and the like unpublished. Worker code only runs on asset misses (old `/YYYY/MM/DD/` redirects, 404).
 
 ## Build & Deploy
 
 ```bash
 python3 scripts/build_site.py
-cd worker && npx wrangler deploy   # manual; Workers Builds does this on push
+npx wrangler deploy   # manual; Workers Builds does this on push
 ```
