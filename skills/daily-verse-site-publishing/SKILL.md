@@ -1,7 +1,7 @@
 ---
 name: Daily verse site publishing
-description: "Publish a daily Bible verse page to the static daily-verse GitHub
-  Pages site: fetch the verse, write the entry JSON, build, commit, push, and
+description: "Publish a daily Bible verse page to the static daily-verse site
+  (Cloudflare Worker static assets): fetch the verse, write the entry JSON, build, commit, push, and
   verify the live result, with accessibility checks. Use for the daily verse
   routine or any edit that ships to verse.namike.me."
 ---
@@ -28,9 +28,9 @@ description: "Publish a daily Bible verse page to the static daily-verse GitHub
 
 7. **Build and validate.** Run `python3 scripts/build_site.py`. It validates the JSON and regenerates the dated page, the root `index.html`, and `data/index.json`. Fix any validation error before continuing.
 
-8. **Commit and push.** If `git status --porcelain` shows changes, run `git add -A`, commit with the message `Publish daily verse: YYYY-MM-DD (<refEn>)` and the co-author trailer for the bot, then run `git push origin main`. Keep no CNAME file at the repo root, because the custom domain is proxied through a Cloudflare Worker.
+8. **Commit and push.** If `git status --porcelain` shows changes, run `git add -A`, commit with the message `Publish daily verse: YYYY-MM-DD (<refEn>)` and the co-author trailer for the bot, then run `git push origin main`. Keep no CNAME file at the repo root. The push triggers Workers Builds, which runs `npx wrangler deploy` in `worker/` and uploads the repo root (minus `.assetsignore`) as the site.
 
-9. **Poll the live URL.** GitHub Pages takes time to rebuild, so a 404 right after push is normal. Poll `https://verse.namike.me/` (with a cache-busting query string) every 20 seconds, up to about 8 tries. Check the dated page once the new text appears. Report the result only after it is live, or state clearly that it is still pending.
+9. **Poll the live URL.** Workers Builds takes a minute or two to deploy, so the old page right after push is normal. Poll `https://verse.namike.me/` (with a cache-busting query string) every 20 seconds, up to about 8 tries. Check the dated page once the new text appears. Report the result only after it is live, or state clearly that it is still pending.
 
 ## Page accessibility
 

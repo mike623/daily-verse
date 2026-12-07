@@ -8,5 +8,12 @@
       "pattern": "verse.namike.me",
       "custom_domain": true
     }
-  ]
+  ],
+  // Static site served straight from the repo root; .assetsignore there keeps
+  // scripts/skills/design/worker out. Worker only runs when no asset matches.
+  "assets": {
+    "directory": "..",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
+  }
 }

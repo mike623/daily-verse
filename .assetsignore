@@ -1,0 +1,17 @@
+# Repo files not served by the verse.namike.me Worker (assets dir = repo root)
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+.DS_Store
+.wrangler
+node_modules
+__pycache__
+worker
+scripts
+skills
+design
+graphify-out
+README.md
+CLAUDE.md

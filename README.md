@@ -1,6 +1,6 @@
 # 晨光 · Daily Bible Verse (`EN` + `zh-TW`)
 
-Bilingual daily scripture reflection site published automatically to GitHub Pages (`https://mike623.github.io/daily-verse/`) and served on [`https://verse.namike.me/`](https://verse.namike.me/) through a Cloudflare Worker reverse proxy.
+Bilingual daily scripture reflection site served on [`https://verse.namike.me/`](https://verse.namike.me/) as Cloudflare Workers static assets, deployed by Workers Builds on every push to `main`.
 
 ## Structure
 
@@ -14,11 +14,11 @@ Bilingual daily scripture reflection site published automatically to GitHub Page
 - `design/logo/` — Dawn-Scripture logo mark, favicon, and PWA icon sources with the preview sheet.
 - `skills/daily-verse-site-publishing/` — Agent skill describing the daily publishing, copy, and accessibility rules.
 - `skills/humanizer/` — Third-party writing skill ([blader/humanizer](https://github.com/blader/humanizer), MIT, see its `LICENSE`) used for the copy pass.
-- `worker/` — Cloudflare Worker (`daily-verse-proxy`) bound to `verse.namike.me` (`custom_domain: true`) forwarding requests to `https://mike623.github.io/daily-verse/`.
+- `worker/` — Cloudflare Worker (`daily-verse-proxy`) bound to `verse.namike.me` (`custom_domain: true`). Serves the repo root as static assets (`assets.directory: ".."`); `.assetsignore` keeps `scripts/`, `skills/`, `design/`, `worker/` and the like unpublished. Worker code only runs on asset misses (old `/YYYY/MM/DD/` redirects, 404).
 
-## Build & Proxy Deploy
+## Build & Deploy
 
 ```bash
 python3 scripts/build_site.py
-cd worker && wrangler deploy
+cd worker && npx wrangler deploy   # manual; Workers Builds does this on push
 ```
