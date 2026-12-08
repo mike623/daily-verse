@@ -1,17 +1,17 @@
-# Graph Report - daily-verse  (2026-12-07)
+# Graph Report - daily-verse  (2026-12-08)
 
 ## Corpus Check
-- 23 files · ~140,850 words
+- 29 files · ~217,686 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .css 1, .webmanifest 1)
+- Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .jsonc 2, .css 1)
 
 ## Summary
-- 98 nodes · 111 edges · 12 communities (10 shown, 2 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.85)
+- 2080 nodes · 2170 edges · 165 communities (19 shown, 146 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dcb77b07`
+- Built from commit: `f0239efb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,25 +20,178 @@
 - Humanizer: remove AI writing patterns
 - app.js
 - Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`)
-- C. Inflation and borrowed authority
+- worker-configuration.d.ts
 - daily-verse-site-publishing/SKILL.md
-- A. Staging instead of stating
-- E. Leftovers from the chat and the draft
+- index.ts
+- ServiceWorkerGlobalScope
 - 晨光 · Daily Bible Verse (`EN` + `zh-TW`)
-- D. Formatting by rule
-- sw.js
+- Event
+- WebSocketRequestResponsePair
+- ArtifactsRepo
+- Console
+- TransformStream
+- URL
+- URLSearchParams
+- Container
+- DurableObjectStorage
+- BrowserRun
+- Element
+- Headers
+- SubtleCrypto
+- Blob
+- Body
+- FormData
+- URLPattern
+- compilerOptions
+- DurableObjectState
+- Flagship
+- WorkerEntrypoint
+- StreamError
+- Span
+- R2ObjectBody
+- AgentMemoryProfile
+- ByteLengthQueuingStrategy
+- WritableStream
+- DurableObject
+- DurableObjectTransaction
+- ReadableStream
+- Socket
+- WorkflowInstance
+- WritableStreamDefaultWriter
+- Ai
+- AiSearchInstance
+- DurableObjectNamespace
+- R2Bucket
+- Vectorize
+- AiSearchNamespace
+- ReadableStreamBYOBReader
+- VectorizeIndex
+- AiSearchItem
+- AiSearchItems
+- Artifacts
+- D1Database
+- D1PreparedStatement
+- ImageHandle
+- KVNamespace
+- ReadableByteStreamController
+- ReadableStreamDefaultReader
+- StreamScopedCaptions
+- TextDecoder
+- tracing
+- AiGateway
+- Comment
+- DurableObjectFacets
+- ForwardableEmailMessage
+- ExecutionContext
+- HostedImagesBinding
+- HTMLRewriter
+- HTMLRewriterDocumentContentHandlers
+- ReadableStreamBYOBRequest
+- ReadableStreamDefaultController
+- StreamBinding
+- StreamVideoHandle
+- StreamWatermarks
+- SyncKvStorage
+- Table
+- Text
+- TextEncoder
+- TransformStreamDefaultController
+- Workflow
+- daily-verse-agent
+- AbortController
+- AiSearchJob
+- AiSearchJobs
+- AutoRAG
+- cache
+- Crypto
+- D1DatabaseSession
+- EndTag
+- ExecProcess
+- HTMLRewriterElementContentHandlers
+- ImagesBinding
+- ImageTransformationResult
+- ImageTransformer
+- MediaTransformationResult
+- Module
+- Performance
+- Queue
+- R2MultipartUpload
+- StreamScopedDownloads
+- WorkflowEntrypoint
+- AgentMemoryNamespace
+- BasicImageTransformations
+- CacheContext
+- ColoLocalActorNamespace
+- DurableObjectId
+- Global
+- HelloWorldBinding
+- HyperdriveDynamicApi
+- MediaTransformer
+- Memory
+- Message
+- MessageBatch
+- NodeStyleServer
+- PipelineTransformationEntrypoint
+- RequestInitCfPropertiesVaryHeader
+- SqlStorage
+- ToMarkdownService
+- WorkerLoader
+- WorkerStub
+- WorkflowStep
+- WritableStreamDefaultController
+- AnalyticsEngineDataset
+- AnalyticsSQLBinding
+- __BaseEnv_Env
+- CacheStorage
+- CloudflareAccessContext
+- CompileError
+- DispatchNamespace
+- DocumentEnd
+- EventListenerObject
+- Hyperdrive
+- IncomingRequestCfPropertiesBotManagement
+- Instance
+- MediaBinding
+- MediaTransformationGenerator
+- MessageChannel
+- Navigator
+- NonRetryableError
+- OidcTokenBinding
+- Pipeline
+- ProcessEnv
+- R2Checksums
+- RateLimit
+- RealtimeKitBinding
+- ResponseFunctionToolCall
+- RpcTarget
+- RuntimeError
+- ScheduledController
+- Scheduler
+- SecretsStoreSecret
+- SendEmail
+- StreamVideos
+- TraceItemFetchEventInfoRequest
+- UnsafeTraceMetrics
+- WebSearch
+- Base_Ai_Cf_Google_Gemma_4_26B_A4B_It
+- __DURABLE_OBJECT_BRAND
+- onRequest
+- __RPC_STUB_BRAND
+- __RPC_TARGET_BRAND
+- __WORKER_ENTRYPOINT_BRAND
+- __WORKFLOW_ENTRYPOINT_BRAND
 
 ## God Nodes (most connected - your core abstractions)
-1. `Humanizer: remove AI writing patterns` - 11 edges
-2. `Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`)` - 8 edges
-3. `C. Inflation and borrowed authority` - 8 edges
-4. `load_and_validate_entry()` - 7 edges
-5. `B. Rhythm by rule` - 7 edges
-6. `render_page()` - 6 edges
-7. `A. Staging instead of stating` - 6 edges
-8. `E. Leftovers from the chat and the draft` - 5 edges
-9. `esc()` - 4 edges
-10. `build()` - 4 edges
+1. `Event` - 25 edges
+2. `Console` - 21 edges
+3. `URLSearchParams` - 16 edges
+4. `DurableObjectStorage` - 15 edges
+5. `Container` - 15 edges
+6. `SubtleCrypto` - 14 edges
+7. `Element` - 14 edges
+8. `Headers` - 14 edges
+9. `BrowserRun` - 14 edges
+10. `FormData` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -46,15 +199,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (12 total, 2 thin omitted)
+## Communities (165 total, 146 thin omitted)
 
 ### Community 0 - "build_site.py"
 Cohesion: 0.18
 Nodes (9): asset_hash(), bible_permalink(), build(), esc(), load_and_validate_entry(), render_page(), render_word_study(), require_non_empty_str() (+1 more)
 
 ### Community 1 - "Humanizer: remove AI writing patterns"
-Cohesion: 0.12
-Nodes (16): 10. Hyphenated pairs everywhere, 11. Passive voice and missing subjects, 26. Re-explaining what the reader knows, 6. Forced triads, 7. Repeated sentence openings, 8. Dashes as the universal connector, 9. Stacked qualifiers, B. Rhythm by rule (+8 more)
+Cohesion: 0.05
+Nodes (39): 10. Hyphenated pairs everywhere, 11. Passive voice and missing subjects, 12. Overused AI words, 13. Inflated significance, 14. Vague connection or association, 15. Shallow -ing phrases, 16. Sales language, 17. Borrowed authority (+31 more)
 
 ### Community 2 - "app.js"
 Cohesion: 0.23
@@ -64,39 +217,85 @@ Nodes (9): closeDrawer(), copyText(), formatMonthLabel(), loadArchive(), loadFal
 Cohesion: 0.18
 Nodes (10): 1. What Changed from v1 → v2, 2. Visual Craft Guardrails, 3. Color Tokens, 4. Typography Pairing & Scale (EN + zh-TW), 5. Layout Hierarchy & Responsive Behavior, 6. Interactive Features & Shortcuts, 7. GitHub Pages Static Architecture (`*.namike.me`), Canvas & Study Tokens (+2 more)
 
-### Community 4 - "C. Inflation and borrowed authority"
-Cohesion: 0.25
-Nodes (8): 12. Overused AI words, 13. Inflated significance, 14. Vague connection or association, 15. Shallow -ing phrases, 16. Sales language, 17. Borrowed authority, 18. Avoiding is, are, and has, C. Inflation and borrowed authority
+### Community 4 - "worker-configuration.d.ts"
+Cohesion: 0.00
+Nodes (975): AgentMemoryGetSummaryOptions, AgentMemoryGetSummaryResponse, AgentMemoryIncomingMemory, AgentMemoryIngestOptions, AgentMemoryListMemoriesOptions, AgentMemoryListMemoriesResult, AgentMemoryMemory, AgentMemoryMemoryListEntry (+967 more)
 
 ### Community 5 - "daily-verse-site-publishing/SKILL.md"
 Cohesion: 0.33
 Nodes (5): Changing shared assets, Checks before reporting, Page accessibility, Procedure, Reporting
 
-### Community 6 - "A. Staging instead of stating"
-Cohesion: 0.33
-Nodes (6): 1. Not X but Y, 2. One-line closers and dramatic fragments, 3. Sayings that sound deep, 4. Staged run-up before the point, 5. Arguing with no one, A. Staging instead of stating
+### Community 6 - "index.ts"
+Cohesion: 0.06
+Nodes (47): allowScripts, workerd@1.20261203.1, dependencies, agents, ai, @cloudflare/ai-chat, workers-ai-provider, zod (+39 more)
 
-### Community 7 - "E. Leftovers from the chat and the draft"
-Cohesion: 0.40
-Nodes (5): 22. Chatbot residue, 23. Knowledge-limit disclaimers and guesses, 24. A heading repeated in the first sentence, 25. Writing about the document instead of its subject, E. Leftovers from the chat and the draft
+### Community 7 - "ServiceWorkerGlobalScope"
+Cohesion: 0.04
+Nodes (7): AbortSignal, EventSource, EventTarget, MessagePort, ServiceWorkerGlobalScope, WebSocket, WorkerGlobalScope
 
 ### Community 8 - "晨光 · Daily Bible Verse (`EN` + `zh-TW`)"
 Cohesion: 0.50
 Nodes (3): Build & Deploy, Structure, 晨光 · Daily Bible Verse (`EN` + `zh-TW`)
 
-### Community 9 - "D. Formatting by rule"
+### Community 9 - "Event"
+Cohesion: 0.04
+Nodes (12): CloseEvent, CustomEvent, EmailEvent, ErrorEvent, Event, ExtendableEvent, FetchEvent, MessageEvent (+4 more)
+
+### Community 12 - "ArtifactsRepo"
+Cohesion: 0.07
+Nodes (7): ArtifactsRepo, Disposable, HyperdriveDynamic, RealtimeKitMeeting, SqlStorageCursor, StubBase, WorkflowInstanceSubscription
+
+### Community 14 - "TransformStream"
+Cohesion: 0.10
+Nodes (7): CompressionStream, DecompressionStream, FixedLengthStream, IdentityTransformStream, TextDecoderStream, TextEncoderStream, TransformStream
+
+### Community 24 - "Body"
+Cohesion: 0.15
+Nodes (3): Body, Request, Response
+
+### Community 27 - "compilerOptions"
+Cohesion: 0.17
+Nodes (11): compilerOptions, isolatedModules, lib, module, moduleResolution, noEmit, skipLibCheck, strict (+3 more)
+
+### Community 31 - "StreamError"
+Cohesion: 0.18
+Nodes (11): AlreadyUploadedError, BadRequestError, ForbiddenError, InternalError, InvalidURLError, MaxFileSizeError, NotFoundError, QuotaReachedError (+3 more)
+
+### Community 35 - "ByteLengthQueuingStrategy"
+Cohesion: 0.22
+Nodes (3): ByteLengthQueuingStrategy, CountQueuingStrategy, QueuingStrategy
+
+### Community 82 - "daily-verse-agent"
 Cohesion: 0.50
-Nodes (4): 19. Bold as decoration, 20. Decorative headings, 21. Curly quotation marks, D. Formatting by rule
+Nodes (3): daily-verse-agent, Deploy, Dev
+
+### Community 104 - "BasicImageTransformations"
+Cohesion: 0.67
+Nodes (3): BasicImageTransformations, RequestInitCfPropertiesImage, RequestInitCfPropertiesImageDraw
+
+### Community 117 - "RequestInitCfPropertiesVaryHeader"
+Cohesion: 0.67
+Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryAcceptLanguageHeader, RequestInitCfPropertiesVaryHeader
 
 ## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **12 isolated node(s):** `typescript`, `wrangler`, `RFC-5246`, `RFC-2253`, `RFC-9440` (+7 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1803 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Humanizer: remove AI writing patterns` connect `Humanizer: remove AI writing patterns` to `D. Formatting by rule`, `C. Inflation and borrowed authority`, `A. Staging instead of stating`, `E. Leftovers from the chat and the draft`?**
-  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+- **Why does `Event` connect `Event` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **What connects `typescript`, `wrangler`, `RFC-5246` to the rest of the system?**
+  _12 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Humanizer: remove AI writing patterns` be split into smaller, more focused modules?**
-  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
-- **Why does `C. Inflation and borrowed authority` connect `C. Inflation and borrowed authority` to `Humanizer: remove AI writing patterns`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+  _Cohesion score 0.05 - nodes in this community are weakly interconnected._
+- **Why does `URLPattern` connect `URLPattern` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Should `worker-configuration.d.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.0020429009193054137 - nodes in this community are weakly interconnected._
+- **Why does `D1PreparedStatement` connect `D1PreparedStatement` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Should `index.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.05580693815987934 - nodes in this community are weakly interconnected._

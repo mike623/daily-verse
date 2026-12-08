@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Pastor chat agent for verse.namike.me. Separate from the site Worker
+  // (daily-verse-proxy, root wrangler.jsonc). Served on a Route, which takes
+  // precedence over the site's Custom Domain for /agents/*.
+  "name": "daily-verse-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "verse.namike.me/agents/*", "zone_name": "namike.me" }],
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "PastorAgent", "class_name": "PastorAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PastorAgent"] }],
+  // Workers Rate Limiting. period must be 10 or 60 seconds.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "4207", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://verse.namike.me",
+    "MODEL": "@cf/qwen/qwen3.8-27b"
+  },
+  "observability": { "enabled": true }
+}

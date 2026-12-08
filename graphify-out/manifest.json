@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796680860.2357407,
-    "seen": 1796680865.26806,
-    "ast_hash": "4d299d603db999fb6e83df24499336ea",
+    "mtime": 1796684195.2848768,
+    "seen": 1796688054.0278132,
+    "ast_hash": "777a34715293e7b9211eb7f3203fefde",
     "semantic_hash": ""
   },
   "design/mock/DESIGN.md": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "skills/daily-verse-site-publishing/SKILL.md": {
-    "mtime": 1796680860.2351573,
-    "seen": 1796680865.2680619,
-    "ast_hash": "969b0a81d377643f33bb086bea592a2c",
+    "mtime": 1796684195.2853804,
+    "seen": 1796688054.027833,
+    "ast_hash": "93b4b0e742ef764df90d9f16f40a7c6a",
     "semantic_hash": ""
   },
   "skills/humanizer/SKILL.md": {
@@ -333,6 +333,42 @@
     "mtime": 1795778636.0962498,
     "seen": 1796680865.2680871,
     "ast_hash": "58e902da22426bd0b704ee09f9d61842",
+    "semantic_hash": ""
+  },
+  "agent/package.json": {
+    "mtime": 1796687853.131324,
+    "seen": 1796688054.027793,
+    "ast_hash": "431ba7442fd98936dc18296847231475",
+    "semantic_hash": ""
+  },
+  "agent/scripts/smoke.mjs": {
+    "mtime": 1796687926.2247996,
+    "seen": 1796688054.0277948,
+    "ast_hash": "0128c399cf9d88c5e46401acc61cfa43",
+    "semantic_hash": ""
+  },
+  "agent/src/index.ts": {
+    "mtime": 1796688047.9834082,
+    "seen": 1796688054.027796,
+    "ast_hash": "12620b55e90ba000142b746f534b47b5",
+    "semantic_hash": ""
+  },
+  "agent/tsconfig.json": {
+    "mtime": 1796687853.4823723,
+    "seen": 1796688054.027797,
+    "ast_hash": "b38af51ab3aaf843d54b1d75032fa897",
+    "semantic_hash": ""
+  },
+  "agent/worker-configuration.d.ts": {
+    "mtime": 1796687957.1249528,
+    "seen": 1796688054.027797,
+    "ast_hash": "d7aec48b421afd42b3adae461793b204",
+    "semantic_hash": ""
+  },
+  "agent/README.md": {
+    "mtime": 1796688022.271281,
+    "seen": 1796688054.0278132,
+    "ast_hash": "b42c27ec130f6f9ed3937a5e411c9701",
     "semantic_hash": ""
   }
 }
