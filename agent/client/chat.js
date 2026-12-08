@@ -31,6 +31,8 @@ const ICON_X_SMALL =
   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const ICON_BOOK =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>';
+const ICON_NEW =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const ICON_SEND =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -46,17 +48,21 @@ function uuid() {
 // Random per-reader instance name. History is readable by anyone holding the
 // name, so it is never derived from anything guessable.
 let memoryId = null;
-function instanceName() {
+function storedName() {
   try {
     const saved = localStorage.getItem(ID_KEY);
-    if (saved && UUID_RE.test(saved)) return saved;
-    const id = uuid();
-    localStorage.setItem(ID_KEY, id);
-    return id;
+    return saved && UUID_RE.test(saved) ? saved : null;
   } catch {
-    memoryId = memoryId || uuid();
     return memoryId;
   }
+}
+function newName() {
+  const id = uuid();
+  memoryId = id;
+  try {
+    localStorage.setItem(ID_KEY, id);
+  } catch {}
+  return id;
 }
 
 function isLocalHost(h) {
@@ -162,6 +168,12 @@ function init() {
   let history = [];
   let turn = null;
   let isOpen = false;
+  let name = null; // agent instance; read from storage on first open
+  let historyReady = Promise.resolve();
+  let historyGen = 0;
+  let locked = false;
+  let savedScrollY = 0;
+  const vv = window.visualViewport || null;
 
   function isModal() {
     return mq.matches;
@@ -175,6 +187,7 @@ function init() {
       <header class="pc-head">
         <span class="pc-head-icon">${ICON_CHAT}</span>
         <div class="pc-title"><span class="pc-title-zh">牧者對話</span><span class="pc-title-en" lang="en">PASTOR · AI</span></div>
+        <button type="button" class="pc-new" aria-label="開始新對話">${ICON_NEW}<span aria-hidden="true">新對話</span></button>
         <button type="button" class="pc-icon-btn pc-close" aria-label="關閉對話">${ICON_CLOSE}</button>
       </header>
       <div class="pc-context" hidden>
@@ -200,6 +213,7 @@ function init() {
       backdrop,
       dialog,
       close: q(".pc-close"),
+      newChat: q(".pc-new"),
       context: q(".pc-context"),
       chipText: q(".pc-chip-text"),
       chipX: q(".pc-chip-x"),
@@ -241,6 +255,7 @@ function init() {
     }
 
     ui.close.addEventListener("click", close);
+    ui.newChat.addEventListener("click", newChat);
     backdrop.addEventListener("click", close);
     ui.chipX.addEventListener("click", () => {
       contextOn = false;
@@ -280,6 +295,59 @@ function init() {
     if (modal) ui.dialog.setAttribute("aria-modal", "true");
     else ui.dialog.removeAttribute("aria-modal");
     rootEl.classList.toggle("pc-lock", modal);
+    if (modal) {
+      lockScroll();
+      if (vv) {
+        vv.addEventListener("resize", fitSheet);
+        vv.addEventListener("scroll", fitSheet);
+      }
+      fitSheet();
+    } else {
+      if (vv) {
+        vv.removeEventListener("resize", fitSheet);
+        vv.removeEventListener("scroll", fitSheet);
+      }
+      const st = ui.dialog.style;
+      st.top = st.bottom = st.height = st.maxHeight = "";
+      unlockScroll();
+    }
+  }
+
+  // iOS Safari doesn't shrink the layout viewport for the keyboard; it scrolls
+  // the visual viewport instead. Size the sheet to the visual viewport and pin
+  // its bottom edge there so the header stays on screen and the composer sits
+  // right above the keyboard.
+  function fitSheet() {
+    if (!vv || !ui || !isOpen || !isModal()) return;
+    const h = Math.round(Math.min(vv.height * 0.82, vv.height - 12));
+    const st = ui.dialog.style;
+    st.height = `${h}px`;
+    st.maxHeight = "none";
+    st.bottom = "auto";
+    st.top = `${Math.round(vv.offsetTop + vv.height - h)}px`;
+  }
+
+  // overflow:hidden alone doesn't stop iOS from scrolling the page under a
+  // fixed sheet, so pin the body in place and restore the scroll on close.
+  function lockScroll() {
+    if (locked) return;
+    locked = true;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    const st = document.body.style;
+    st.position = "fixed";
+    st.top = `-${savedScrollY}px`;
+    st.left = "0";
+    st.right = "0";
+    st.width = "100%";
+  }
+
+  function unlockScroll() {
+    if (!locked) return;
+    locked = false;
+    const st = document.body.style;
+    st.position = st.top = st.left = st.right = st.width = "";
+    // "instant": the site sets scroll-behavior: smooth on html.
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" });
   }
 
   function focusables() {
@@ -311,7 +379,11 @@ function init() {
   }
 
   function open() {
-    if (!ui) build();
+    if (!ui) {
+      build();
+      name = storedName();
+      if (name) historyReady = loadHistory(name, ++historyGen);
+    }
     isOpen = true;
     ui.dialog.hidden = false;
     cta.hidden = true;
@@ -336,13 +408,14 @@ function init() {
 
   function connect() {
     if (ws) return;
+    if (!name) name = newName();
     const { host, protocol } = agentEndpoint();
     ws = new PartySocket({
       host,
       protocol,
       prefix: "agents",
       party: "pastor-agent",
-      room: instanceName(),
+      room: name,
       // Bounded retries: the Worker's per-IP limiter answers 429 on upgrade.
       maxRetries: 6,
       minReconnectionDelay: 1500,
@@ -357,6 +430,7 @@ function init() {
 
   function waitOpen() {
     return new Promise((resolve, reject) => {
+      connect();
       if (ws.readyState === 1) return resolve();
       if (ws.readyState === 3) ws.reconnect();
       const t = setTimeout(() => {
@@ -419,6 +493,84 @@ function init() {
     turn.idle = setTimeout(() => failTurn("回應逾時，請再試一次。"), IDLE_TIMEOUT_MS);
   }
 
+  // ---------- history ----------
+
+  function textOf(m) {
+    return (Array.isArray(m && m.parts) ? m.parts : [])
+      .filter((p) => p && p.type === "text" && typeof p.text === "string")
+      .map((p) => p.text)
+      .join("\n\n")
+      .trim();
+  }
+
+  // AIChatAgent serves the stored transcript at GET …/<name>/get-messages
+  // (same origin in production). Failure is silent: the chat still works.
+  async function loadHistory(forName, gen) {
+    const { host, protocol } = agentEndpoint();
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 6000);
+    let stored = [];
+    try {
+      const res = await fetch(`${protocol === "wss" ? "https" : "http"}://${host}/agents/pastor-agent/${encodeURIComponent(forName)}/get-messages`, {
+        cache: "no-store",
+        credentials: "omit",
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (res.ok) stored = await res.json();
+    } catch {
+    } finally {
+      clearTimeout(timer);
+    }
+    if (gen !== historyGen || !Array.isArray(stored)) return;
+    const restored = stored.filter((m) => m && typeof m.id === "string" && (m.role === "user" || m.role === "assistant") && textOf(m));
+    if (!restored.length) return;
+    history = restored.concat(history);
+    // Earlier turns go between the greeting/chips and anything sent meanwhile.
+    const anchor = ui.suggest.nextSibling;
+    for (const m of restored) {
+      const node = el("div", { class: `pc-msg ${m.role === "user" ? "pc-user" : "pc-bot"}` });
+      if (m.role === "user") node.textContent = textOf(m);
+      else {
+        const body = el("div", { class: "pc-bot-body" });
+        renderRich(body, textOf(m));
+        node.appendChild(body);
+      }
+      ui.log.insertBefore(node, anchor);
+    }
+    if (ui.suggest.contains(document.activeElement)) ui.log.focus({ preventScroll: true });
+    ui.suggest.hidden = true;
+    scrollToEnd();
+  }
+
+  function newChat() {
+    historyGen++;
+    historyReady = Promise.resolve();
+    if (turn) {
+      const t = turn;
+      clearTimeout(t.idle);
+      turn = null;
+      if (t.sent && ws && ws.readyState === 1) {
+        try {
+          ws.send(JSON.stringify({ type: "cf_agent_chat_request_cancel", id: t.requestId }));
+        } catch {}
+      }
+      setBusy(false);
+    }
+    if (ws && ws.readyState === 1) {
+      ws.send(JSON.stringify({ type: "cf_agent_chat_clear" }));
+    } else {
+      // Can't reach the agent to clear it: start over on a fresh instance.
+      if (ws) ws.close();
+      ws = null;
+      name = newName();
+    }
+    history = [];
+    for (const n of Array.from(ui.log.children)) if (n !== ui.greeting && n !== ui.suggest) n.remove();
+    ui.suggest.hidden = false;
+    ui.input.focus();
+    ui.log.scrollTop = 0;
+  }
+
   // ---------- turns ----------
 
   function submit(raw) {
@@ -458,6 +610,7 @@ function init() {
       if (turn === mine) failTurn("暫時連不上牧者，請稍後再試。");
       return;
     }
+    await historyReady;
     if (turn !== mine) return;
     const payload = { messages: history, trigger: "submit-message" };
     if (contextOn) payload.contextDate = ctxDate;

@@ -68,6 +68,12 @@ html.pc-lock, html.pc-lock body { overflow: hidden; }
   background: transparent; color: var(--pc-fg2);
   display: flex; align-items: center; justify-content: center;
 }
+.pc-new {
+  height: 44px; flex: none; display: flex; align-items: center; gap: 5px;
+  padding: 0 12px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--pc-fg2); font-size: 13px; font-weight: 500;
+}
+.pc-new:hover { background: var(--pc-surface); color: var(--pc-fg); }
 .pc-icon-btn:hover { background: var(--pc-surface); color: var(--pc-fg); }
 
 .pc-context {
@@ -160,6 +166,8 @@ html.pc-lock, html.pc-lock body { overflow: hidden; }
 
 /* Mobile: round CTA + bottom sheet */
 @media (max-width: 640px) {
+  /* Let the page's last controls scroll clear of the round CTA. */
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .pc-cta { right: 16px; bottom: 24px; width: 56px; height: 56px; padding: 0; border-radius: 28px; justify-content: center; box-shadow: 0 8px 24px rgba(22, 20, 18, 0.22); }
   .pc-cta-label { display: none; }
   .pc-panel {

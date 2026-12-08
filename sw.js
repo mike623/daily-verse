@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-verse-v7';
+const CACHE_NAME = 'daily-verse-v8';
 const CORE_ASSETS = [
   './',
   './manifest.webmanifest',

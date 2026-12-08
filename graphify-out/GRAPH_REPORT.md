@@ -1,17 +1,17 @@
 # Graph Report - daily-verse  (2026-12-08)
 
 ## Corpus Check
-- 32 files · ~222,235 words
+- 32 files · ~223,292 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
 
 ## Summary
-- 2185 nodes · 2412 edges · 167 communities (21 shown, 146 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.85)
+- 2200 nodes · 2455 edges · 172 communities (26 shown, 146 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d2a13267`
+- Built from commit: `08e7a832`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -182,12 +182,17 @@
 - __WORKFLOW_ENTRYPOINT_BRAND
 - assets/chat.js
 - init
+- package.json
+- scripts
+- dependencies
+- smoke.mjs
+- devDependencies
 
 ## God Nodes (most connected - your core abstractions)
-1. `Event` - 25 edges
-2. `init()` - 23 edges
-3. `Console` - 21 edges
-4. `Ne()` - 21 edges
+1. `init()` - 29 edges
+2. `fe()` - 27 edges
+3. `Event` - 25 edges
+4. `Console` - 21 edges
 5. `URLSearchParams` - 16 edges
 6. `DurableObjectStorage` - 15 edges
 7. `Container` - 15 edges
@@ -196,13 +201,13 @@
 10. `Headers` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `6. Interactive Features & Shortcuts` --references--> `T()`  [INFERRED]
+- `6. Interactive Features & Shortcuts` --references--> `A()`  [INFERRED]
   design/mock/DESIGN.md → assets/chat.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (167 total, 146 thin omitted)
+## Communities (172 total, 146 thin omitted)
 
 ### Community 0 - "build_site.py"
 Cohesion: 0.18
@@ -217,8 +222,8 @@ Cohesion: 0.23
 Nodes (9): closeDrawer(), copyText(), formatMonthLabel(), loadArchive(), loadFallbackArchive(), openDrawer(), renderArchiveList(), setBackgroundInert() (+1 more)
 
 ### Community 3 - "Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`)"
-Cohesion: 0.18
-Nodes (10): 1. What Changed from v1 → v2, 2. Visual Craft Guardrails, 3. Color Tokens, 4. Typography Pairing & Scale (EN + zh-TW), 5. Layout Hierarchy & Responsive Behavior, 6. Interactive Features & Shortcuts, 7. GitHub Pages Static Architecture (`*.namike.me`), Canvas & Study Tokens (+2 more)
+Cohesion: 0.20
+Nodes (9): 1. What Changed from v1 → v2, 2. Visual Craft Guardrails, 3. Color Tokens, 4. Typography Pairing & Scale (EN + zh-TW), 5. Layout Hierarchy & Responsive Behavior, 7. GitHub Pages Static Architecture (`*.namike.me`), Canvas & Study Tokens, Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`) (+1 more)
 
 ### Community 4 - "worker-configuration.d.ts"
 Cohesion: 0.00
@@ -229,8 +234,8 @@ Cohesion: 0.33
 Nodes (5): Changing shared assets, Checks before reporting, Page accessibility, Procedure, Reporting
 
 ### Community 6 - "index.ts"
-Cohesion: 0.05
-Nodes (51): allowScripts, workerd@1.20261203.1, dependencies, agents, ai, @cloudflare/ai-chat, workers-ai-provider, zod (+43 more)
+Cohesion: 0.24
+Nodes (16): buildTools(), contextBlock(), dateIn(), dayPageUrl(), Entry, fetch(), fetchJson(), fixedReply() (+8 more)
 
 ### Community 7 - "ServiceWorkerGlobalScope"
 Cohesion: 0.04
@@ -269,8 +274,8 @@ Cohesion: 0.22
 Nodes (3): ByteLengthQueuingStrategy, CountQueuingStrategy, QueuingStrategy
 
 ### Community 82 - "daily-verse-agent"
-Cohesion: 0.50
-Nodes (3): daily-verse-agent, Deploy, Dev
+Cohesion: 0.40
+Nodes (4): daily-verse-agent, Deploy, Dev, Site client
 
 ### Community 104 - "BasicImageTransformations"
 Cohesion: 0.67
@@ -281,32 +286,52 @@ Cohesion: 0.67
 Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryAcceptLanguageHeader, RequestInitCfPropertiesVaryHeader
 
 ### Community 165 - "assets/chat.js"
-Cohesion: 0.07
-Nodes (51): _acceptOpen(), _addListeners(), be(), _clearTimeouts(), close(), _connect(), constructor(), _debug() (+43 more)
+Cohesion: 0.06
+Nodes (56): A(), _acceptOpen(), _addListeners(), _clearTimeouts(), close(), _connect(), constructor(), De() (+48 more)
 
 ### Community 166 - "init"
-Cohesion: 0.16
-Nodes (31): agentEndpoint(), allowedUrl(), appendInline(), el(), init(), armIdle(), autosize(), build() (+23 more)
+Cohesion: 0.14
+Nodes (37): agentEndpoint(), allowedUrl(), appendInline(), el(), init(), armIdle(), autosize(), build() (+29 more)
+
+### Community 167 - "package.json"
+Cohesion: 0.13
+Nodes (14): allowScripts, workerd@1.20261203.1, name, private, type, version, ai, @cloudflare/ai-chat (+6 more)
+
+### Community 168 - "scripts"
+Cohesion: 0.29
+Nodes (7): scripts, build:client, deploy, dev, smoke, typecheck, types
+
+### Community 169 - "dependencies"
+Cohesion: 0.33
+Nodes (6): dependencies, agents, ai, @cloudflare/ai-chat, workers-ai-provider, zod
+
+### Community 170 - "smoke.mjs"
+Cohesion: 0.33
+Nodes (4): client, history, questions, agents
+
+### Community 171 - "devDependencies"
+Cohesion: 0.40
+Nodes (5): devDependencies, esbuild, partysocket, typescript, wrangler
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `esbuild`, `typescript`, `wrangler`, `RFC-5246`, `RFC-2253` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1823 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1827 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `URLPattern` connect `URLPattern` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `agents` connect `smoke.mjs` to `index.ts`, `package.json`?**
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `init()` (e.g. with `client/chat.js` and `open()`) actually correct?**
   _`init()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `esbuild`, `typescript`, `wrangler` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Humanizer: remove AI writing patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Why does `Console` connect `Console` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `q()` connect `assets/chat.js` to `smoke.mjs`?**
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `fe()` (e.g. with `assets/chat.js` and `I()`) actually correct?**
+  _`fe()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `worker-configuration.d.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0020429009193054137 - nodes in this community are weakly interconnected._
-- **Why does `URL` connect `URL` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._

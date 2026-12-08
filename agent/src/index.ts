@@ -202,7 +202,7 @@ const BASE_PROMPT = `你是「每日經文」網站（verse.namike.me）的牧�
 
 依據（最重要）：
 - 只根據工具結果或下方提供的當日經文資料回答。解釋經文前先用 getEntry 取得資料；問「今天的經文發布了嗎」之類問題用 siteStatus；找某卷書或主題用 listEntries。
-- 每個依據網站資料的回答，結尾附出處，格式：「出處：<經文中文參考> · <MM/DD>」（英文：「Source: <refEn> · <MM/DD>」）。
+- 每個依據網站資料的回答，結尾另起一行附出處，寫成 Markdown 連結，網址用工具結果的 sourceUrl（當日頁面），格式：出處：[<經文中文參考> · <MM/DD>](<sourceUrl>)（英文：Source: [<refEn> · <MM/DD>](<sourceUrl>)）。網址只能用工具結果或下方資料給的 sourceUrl／頁面，不可自行拼湊。
 - 網站資料裡沒有的內容，就直說網站沒有提到；若你要分享自己的默想，必須明確標示「編者默想」（英文：Editor's reflection），並保持簡短。
 - 絕不編造引文、經文、歷史說法、學者意見或參考來源。不確定就說不確定。
 - 不要預測新經文何時發布；只說工具查到的狀態。
@@ -217,7 +217,7 @@ function contextBlock(e: Entry, origin: string): string {
 - ${e.refZh}（${e.versionZh ?? ""}）：「${e.quoteZh}」
 - ${e.refEn} (${e.versionEn ?? ""}): "${e.quoteEn}"
 - 頁面：${dayPageUrl(origin, e.date)}
-若讀者的問題與此經文有關，預設指這段經文；需要背景、交叉參考或應用時，用 getEntry({date: "${e.date}"}) 取得完整資料。出處標示為「出處：${e.refZh} · ${shortLabel(e.date)}」。`;
+若讀者的問題與此經文有關，預設指這段經文；需要背景、交叉參考或應用時，用 getEntry({date: "${e.date}"}) 取得完整資料。出處寫成：出處：[${e.refZh} · ${shortLabel(e.date)}](${dayPageUrl(origin, e.date)})`;
 }
 
 // ---------- helpers ----------
@@ -348,6 +348,16 @@ export default {
       onBeforeConnect: onlyPastor,
       onBeforeRequest: onlyPastor,
     });
-    return res ?? notFound();
+    if (!res) return notFound();
+    // History read by the site's chat panel. Same-origin in production; the
+    // header only matters when the site and agent run on different local ports.
+    // Origin is already pinned to SITE_ORIGIN above.
+    if (origin && url.pathname.endsWith("/get-messages") && res.status === 200) {
+      const out = new Response(res.body, res);
+      out.headers.set("access-control-allow-origin", origin);
+      out.headers.append("vary", "Origin");
+      return out;
+    }
+    return res;
   },
 } satisfies ExportedHandler<Env>;

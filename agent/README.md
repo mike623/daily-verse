@@ -6,6 +6,12 @@ Pastor chat agent for verse.namike.me. A separate Cloudflare Worker (`daily-vers
 - Clients connect to `/agents/pastor-agent/<random-per-reader-id>`. Anything else under the route returns 404.
 - The chat request body may carry `contextDate` (`YYYY-MM-DD`), the day page the reader is on. With `useAgentChat`: `body: () => (contextDate ? { contextDate } : {})`.
 - Model: set by the `MODEL` var in `wrangler.jsonc`.
+- Browser requests whose `Origin` isn't `SITE_ORIGIN` get 403, so other sites can't embed the chat. Non-browser clients (no `Origin`) pass; the per-IP rate limiter still applies.
+- "Today" in `siteStatus` is UK time (`Europe/London`), matching the daily publish.
+
+## Site client
+
+`client/chat.js` + `client/chat.css` are the site's chat panel, bundled with esbuild (`npm run build:client`) into `../assets/chat.js` and `../assets/chat.css`. It reads `data-date` / `data-ref-zh` from the page's `<html>` for the 正在讀 chip and keeps a random instance id in `localStorage`. On a localhost page, `?agentHost=<host>` points it at a local agent; run that agent with `--var SITE_ORIGIN:http://localhost:8787` so the origin check passes.
 
 ## Dev
 

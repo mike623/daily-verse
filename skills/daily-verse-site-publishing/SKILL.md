@@ -49,6 +49,8 @@ Apply these rules to every template, CSS, or JS change. Each rule states the rea
 
 ## Changing shared assets
 
+The chat panel's `assets/chat.js` and `assets/chat.css` are build output; edit `agent/client/` and run `cd agent && npm run build:client` before `build_site.py`. Daily publishes don't touch them.
+
 When you change JS, CSS, or other cached assets, bump the cache name in `sw.js`, for example `daily-verse-v5` to `daily-verse-v6`. Without the bump, the PWA keeps serving the old files because the service worker caches them by name. After the push, confirm that the live HTML references the new stylesheet version and that the served stylesheet contains the new rules.
 
 ## Checks before reporting
