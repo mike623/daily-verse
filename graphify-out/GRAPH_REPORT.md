@@ -1,7 +1,7 @@
 # Graph Report - daily-verse  (2026-12-08)
 
 ## Corpus Check
-- 29 files · ~217,686 words
+- 30 files · ~219,485 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .jsonc 2, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f0239efb`
+- Built from commit: `5edf4c77`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

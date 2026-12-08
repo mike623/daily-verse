@@ -156,12 +156,9 @@ function buildTools(origin: string) {
         "Check whether today's verse is published: today's date, whether it is in the archive index, and whether the day page is reachable.",
       inputSchema: z.object({}),
       execute: async () => {
-        // The repo does not pin a timezone for entry dates (the publisher uses
-        // the verse-of-the-day page's live date). Report UTC as primary and
-        // Asia/Taipei alongside.
+        // Daily publish follows UK time (GMT in winter, BST in summer).
         const now = new Date();
-        const todayUtc = dateIn("UTC", now);
-        const todayTaipei = dateIn("Asia/Taipei", now);
+        const today = dateIn("Europe/London", now);
         const index = (await fetchJson<IndexItem[]>(`${origin}/data/index.json`)) ?? [];
         const dates = new Set(index.map((i) => i.date));
         const check = async (date: string) => {
@@ -182,14 +179,10 @@ function buildTools(origin: string) {
             sourceUrl: url,
           };
         };
-        const utc = await check(todayUtc);
-        const taipei = todayTaipei === todayUtc ? utc : await check(todayTaipei);
         return {
-          timezoneNote:
-            "Entry dates have no fixed timezone in the site data; 'today' is shown in UTC (primary) and Asia/Taipei.",
+          timezone: "Europe/London (UK time)",
           nowIso: now.toISOString(),
-          todayUtc: utc,
-          todayTaipei: taipei,
+          today: await check(today),
           latestPublished: index[0]
             ? { date: index[0].date, refZh: index[0].refZh, refEn: index[0].refEn }
             : null,
