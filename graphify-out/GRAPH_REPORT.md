@@ -1,17 +1,17 @@
 # Graph Report - daily-verse  (2026-12-08)
 
 ## Corpus Check
-- 30 files · ~219,485 words
+- 32 files · ~222,235 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .jsonc 2, .css 1)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
 
 ## Summary
-- 2080 nodes · 2170 edges · 165 communities (19 shown, 146 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
+- 2185 nodes · 2412 edges · 167 communities (21 shown, 146 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5edf4c77`
+- Built from commit: `d2a13267`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -180,26 +180,29 @@
 - __RPC_TARGET_BRAND
 - __WORKER_ENTRYPOINT_BRAND
 - __WORKFLOW_ENTRYPOINT_BRAND
+- assets/chat.js
+- init
 
 ## God Nodes (most connected - your core abstractions)
 1. `Event` - 25 edges
-2. `Console` - 21 edges
-3. `URLSearchParams` - 16 edges
-4. `DurableObjectStorage` - 15 edges
-5. `Container` - 15 edges
-6. `SubtleCrypto` - 14 edges
-7. `Element` - 14 edges
-8. `Headers` - 14 edges
-9. `BrowserRun` - 14 edges
-10. `FormData` - 13 edges
+2. `init()` - 23 edges
+3. `Console` - 21 edges
+4. `Ne()` - 21 edges
+5. `URLSearchParams` - 16 edges
+6. `DurableObjectStorage` - 15 edges
+7. `Container` - 15 edges
+8. `SubtleCrypto` - 14 edges
+9. `Element` - 14 edges
+10. `Headers` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `6. Interactive Features & Shortcuts` --references--> `T()`  [INFERRED]
+  design/mock/DESIGN.md → assets/chat.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (165 total, 146 thin omitted)
+## Communities (167 total, 146 thin omitted)
 
 ### Community 0 - "build_site.py"
 Cohesion: 0.18
@@ -226,8 +229,8 @@ Cohesion: 0.33
 Nodes (5): Changing shared assets, Checks before reporting, Page accessibility, Procedure, Reporting
 
 ### Community 6 - "index.ts"
-Cohesion: 0.06
-Nodes (47): allowScripts, workerd@1.20261203.1, dependencies, agents, ai, @cloudflare/ai-chat, workers-ai-provider, zod (+39 more)
+Cohesion: 0.05
+Nodes (51): allowScripts, workerd@1.20261203.1, dependencies, agents, ai, @cloudflare/ai-chat, workers-ai-provider, zod (+43 more)
 
 ### Community 7 - "ServiceWorkerGlobalScope"
 Cohesion: 0.04
@@ -277,25 +280,33 @@ Nodes (3): BasicImageTransformations, RequestInitCfPropertiesImage, RequestInitC
 Cohesion: 0.67
 Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryAcceptLanguageHeader, RequestInitCfPropertiesVaryHeader
 
+### Community 165 - "assets/chat.js"
+Cohesion: 0.07
+Nodes (51): _acceptOpen(), _addListeners(), be(), _clearTimeouts(), close(), _connect(), constructor(), _debug() (+43 more)
+
+### Community 166 - "init"
+Cohesion: 0.16
+Nodes (31): agentEndpoint(), allowedUrl(), appendInline(), el(), init(), armIdle(), autosize(), build() (+23 more)
+
 ## Knowledge Gaps
-- **12 isolated node(s):** `typescript`, `wrangler`, `RFC-5246`, `RFC-2253`, `RFC-9440` (+7 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1803 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **13 isolated node(s):** `esbuild`, `typescript`, `wrangler`, `RFC-5246`, `RFC-2253` (+8 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1823 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Event` connect `Event` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **What connects `typescript`, `wrangler`, `RFC-5246` to the rest of the system?**
-  _12 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `URLPattern` connect `URLPattern` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `init()` (e.g. with `client/chat.js` and `open()`) actually correct?**
+  _`init()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `esbuild`, `typescript`, `wrangler` to the rest of the system?**
+  _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Humanizer: remove AI writing patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Why does `URLPattern` connect `URLPattern` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `Console` connect `Console` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `worker-configuration.d.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0020429009193054137 - nodes in this community are weakly interconnected._
-- **Why does `D1PreparedStatement` connect `D1PreparedStatement` to `worker-configuration.d.ts`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **Should `index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05580693815987934 - nodes in this community are weakly interconnected._
+- **Why does `URL` connect `URL` to `worker-configuration.d.ts`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._

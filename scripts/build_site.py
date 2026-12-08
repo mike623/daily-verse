@@ -292,6 +292,8 @@ def render_page(
     watermark_class = "hero-watermark tabular is-long" if len(entry["chapterVerse"]) > 4 else "hero-watermark tabular"
     styles_ver = asset_hash("assets/styles.css")
     app_ver = asset_hash("assets/app.js")
+    chat_js_ver = asset_hash("assets/chat.js")
+    chat_css_ver = asset_hash("assets/chat.css")
     favicon_ver = asset_hash("assets/icons/favicon.svg")
     apple_ver = asset_hash("assets/icons/apple-touch-icon.png")
 
@@ -385,6 +387,7 @@ def render_page(
   />
   <style>.skip-link{{position:absolute;left:12px;top:-48px;z-index:100}}.skip-link:focus{{top:12px}}</style>
   <link rel="stylesheet" href="{esc(base)}assets/styles.css?v={styles_ver}" />
+  <link rel="stylesheet" href="{esc(base)}assets/chat.css?v={chat_css_ver}" />
 </head>
 <body>
   <a class="skip-link" href="#top">跳到今日經文</a>
@@ -615,6 +618,7 @@ def render_page(
 
   <script id="archiveFallback" type="application/json">{archive_json}</script>
   <script defer src="{esc(base)}assets/app.js?v={app_ver}"></script>
+  <script defer src="{esc(base)}assets/chat.js?v={chat_js_ver}"></script>
 </body>
 </html>
 """

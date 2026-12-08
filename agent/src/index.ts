@@ -332,6 +332,11 @@ export default {
     const url = new URL(request.url);
     if (!/^\/agents\/pastor-agent\/[^/]+(\/.*)?$/.test(url.pathname)) return notFound();
 
+    // Browsers always send Origin on WebSocket/cross-site requests; block other
+    // sites from embedding the chat. Non-browser clients (smoke.mjs) send none.
+    const origin = request.headers.get("origin");
+    if (origin && origin !== env.SITE_ORIGIN) return new Response("Forbidden", { status: 403 });
+
     const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
     const { success } = await env.RATE_LIMITER.limit({ key: `ip:${ip}` });
     if (!success) return new Response("Too many requests", { status: 429 });

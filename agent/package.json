@@ -6,7 +6,8 @@
     "deploy": "wrangler deploy",
     "types": "wrangler types",
     "typecheck": "tsc --noEmit",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "build:client": "esbuild client/chat.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=../assets/chat.js && esbuild client/chat.css --minify --outfile=../assets/chat.css"
   },
   "type": "module",
   "dependencies": {
@@ -17,6 +18,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
+    "partysocket": "^1.3.0",
     "typescript": "^7.0.2",
     "wrangler": "^4.171.1"
   },

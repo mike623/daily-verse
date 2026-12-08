@@ -1,9 +1,11 @@
-const CACHE_NAME = 'daily-verse-v6';
+const CACHE_NAME = 'daily-verse-v7';
 const CORE_ASSETS = [
   './',
   './manifest.webmanifest',
   './assets/styles.css',
   './assets/app.js',
+  './assets/chat.css',
+  './assets/chat.js',
   './data/index.json',
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png'
@@ -29,6 +31,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Pastor chat agent: never cache or intercept (WebSocket upgrades, history).
+  if (url.pathname.startsWith('/agents/')) return;
 
   const isNetworkFirst =
     request.mode === 'navigate' ||
