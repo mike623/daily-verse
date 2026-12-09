@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "chapterVerse": "3:25",
+  "refZh": "羅馬書 3:25",
+  "versionZh": "CUNP-神",
+  "quoteZh": "神設立耶穌作挽回祭，是憑着耶穌的血，藉着人的信，要顯明神的義；因為他用忍耐的心寬容人先時所犯的罪，",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/ROM.3.25.CUNP-%E7%A5%9E",
+  "refEn": "Romans 3:25",
+  "versionEn": "NIV",
+  "quoteEn": "God presented Christ as a sacrifice of atonement, through the shedding of his blood—to be received by faith. He did this to demonstrate his righteousness, because in his forbearance he had left the sins committed beforehand unpunished",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/ROM.3.25.NIV",
+  "snippet": "保羅說明上帝如何面對人的罪：基督成了挽回祭，使上帝的公義與寬容一同顯明。這份恩典也提醒人，面對自己的羞愧、家人的過錯和群體中的差異時，可以先放下自我辯護。",
+  "wordStudy": null,
+  "contextHeading": "公義與寬容如何相遇",
+  "contextParagraphs": [
+    "羅馬書 3:25 位於保羅談論人如何因信被稱為義的段落。前文說猶太人和外邦人都犯了罪，不能靠自己的行為在上帝面前自誇；保羅接着說，人是白白蒙恩，藉着基督得救。這節提到上帝先前寬容人所犯的罪，並在基督身上顯明他的公義。",
+    "羅馬的信徒包括猶太人與外邦人，學者常把群體間的張力視為這封信的重要背景。保羅在本段強調眾人都需要恩典，也都憑信領受。相近經文有羅馬書 3:23–26、4:5 和以弗所書 2:8–9；它們分別談到人的共同處境、信心與上帝所賜的恩典。"
+  ],
+  "crossRefs": [
+    {"ref":"羅馬書 3:23–26","note":"保羅說眾人都犯了罪，並藉基督說明人如何白白蒙恩、因信稱義。"},
+    {"ref":"羅馬書 4:5","note":"保羅談到人信靠那稱不敬虔者為義的上帝，這信就算為義。"},
+    {"ref":"以弗所書 2:8–9","note":"作者說人得救是本乎恩、因着信，並非靠行為可以自誇。"},
+    {"ref":"羅馬書 12:18","note":"保羅勸信徒若能做到，就盡力與眾人和睦。"}
+  ],
+  "habits": [
+    {"title":"犯錯後先承認具體的一件事","body":"可以把自己確實做錯的部分說清楚，再想一個補救步驟。蒙恩不會抹去責任，卻讓人有機會誠實面對。"},
+    {"title":"家人道歉時先聽完","body":"若談話安全，可以先讓對方說明他看見的傷害，再回應自己能承認的部分。和好需要時間，信任也可能需要慢慢重建。"},
+    {"title":"在團體討論中少做自我辯護","body":"意見不同時，可以先問對方最擔心的是什麼，再說自己的理由。這不保證能消除分歧，但有助於讓人聽見彼此。"}
+  ],
+  "tensions": [
+    {"title":"蒙赦免不會讓錯誤變得無關緊要","body":"本節談上帝寬容先前的罪，也談基督承擔罪的代價。若傷害了人，仍要面對後果、道歉並盡力修補。"},
+    {"title":"赦免不等於立即恢復信任","body":"家人或朋友可能需要時間確認改變是否持續。可以盼望關係修復，也可以先設下安全而清楚的界線。"},
+    {"title":"恩典不會自動消除群體差異","body":"同一群體裡的人仍可能有不同背景與看法。經文提醒人不要自誇，卻沒有說所有爭議都會立刻有共識。"}
+  ],
+  "life": [
+    {"angle":"inner","title":"做錯事後一直覺得自己不配被接納","body":"Ligonier Ministries 的〈Tackling Shame〉談到羞愧與罪疚，也指出盼望在基督的工作裡。可以把「我做錯了什麼」和「我整個人毫無價值」分開寫下，再向可信任的人談談；若羞愧或低落長期影響生活，找醫師或諮商師也是照顧自己。","source":"參考來源：Ligonier Ministries（learn.ligonier.org）的文章 Tackling Shame"},
+    {"angle":"family","title":"家人多年來仍為舊事爭吵","body":"Desiring God 的〈Learning to Forgive Family〉指出，饒恕不代表假裝沒有受傷，也不等於立刻恢復信任。若彼此安全，也許可以先說出一件具體的傷害和一個盼望改變的地方；必要時找可信任的第三方陪談。","source":"參考來源：Desiring God（desiringgod.org）的文章 Learning to Forgive Family"},
+    {"angle":"community","title":"教會裡有人因背景不同而彼此比較","body":"Working Preacher 的〈Commentary on Romans 3:19-28〉指出，保羅這段話面向猶太人和外邦人，也提醒教會成員別把好行為當作自我抬高的理由。團體討論時，可以留意誰的聲音較少被聽見，並邀請他補充看法。","source":"參考來源：Working Preacher from Luther Seminary（workingpreacher.org）的文章 Commentary on Romans 3:19-28"}
+  ]
+}
