@@ -1,6 +1,6 @@
 /* 牧者對話 widget. Copied (minified) to ../assets/chat.css by `npm run build:client`.
-   Palette is fixed light (DESIGN.md light tokens) so the site's dark theme never
-   flips text colours inside the cream panel. No accent colour in chat. */
+   Palette follows the site theme (html[data-theme]) using DESIGN.md tokens.
+   No accent colour in chat. */
 .pc {
   --pc-bg: #F8F4EC;
   --pc-elev: #FBF8F2;
@@ -12,10 +12,24 @@
   --pc-border-strong: rgba(26, 23, 20, 0.22);
   --pc-ink: #161412;
   --pc-ink-fg: #F6F1E7;
+  --pc-hover: rgba(26, 23, 20, 0.06);
   --pc-sans: 'Source Sans 3', 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans CNS', sans-serif;
   --pc-serif: 'Noto Serif TC', 'Newsreader', 'Songti TC', serif;
   --pc-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
   font-family: var(--pc-sans);
+}
+[data-theme="dark"] .pc {
+  --pc-bg: #12110F;
+  --pc-elev: #211D19;
+  --pc-surface: #2A2520;
+  --pc-fg: #F5EFE4;
+  --pc-fg2: #C8C0B4;
+  --pc-muted: #988E82;
+  --pc-border: rgba(245, 239, 228, 0.11);
+  --pc-border-strong: rgba(245, 239, 228, 0.24);
+  --pc-ink: #F5EFE4;
+  --pc-ink-fg: #12110F;
+  --pc-hover: rgba(245, 239, 228, 0.08);
 }
 .pc [hidden] { display: none !important; }
 .pc button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -95,7 +109,7 @@ html.pc-lock, html.pc-lock body { overflow: hidden; }
   display: flex; align-items: center; justify-content: center;
 }
 .pc-chip-x::before { content: ""; position: absolute; inset: -11px; }
-.pc-chip-x:hover { color: var(--pc-fg); background: rgba(26, 23, 20, 0.06); }
+.pc-chip-x:hover { color: var(--pc-fg); background: var(--pc-hover); }
 
 .pc-log {
   flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
