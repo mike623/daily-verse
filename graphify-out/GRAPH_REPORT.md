@@ -1,17 +1,17 @@
-# Graph Report - daily-verse  (2026-12-08)
+# Graph Report - daily-verse  (2026-12-09)
 
 ## Corpus Check
-- 32 files · ~223,292 words
+- 33 files · ~225,543 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
 
 ## Summary
-- 2200 nodes · 2455 edges · 172 communities (26 shown, 146 thin omitted)
+- 2201 nodes · 2457 edges · 172 communities (26 shown, 146 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `08e7a832`
+- Built from commit: `83a93720`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -210,8 +210,8 @@
 ## Communities (172 total, 146 thin omitted)
 
 ### Community 0 - "build_site.py"
-Cohesion: 0.18
-Nodes (9): asset_hash(), bible_permalink(), build(), esc(), load_and_validate_entry(), render_page(), render_word_study(), require_non_empty_str() (+1 more)
+Cohesion: 0.17
+Nodes (10): asset_hash(), bible_permalink(), build(), esc(), load_and_validate_entry(), render_page(), source_html(), render_word_study() (+2 more)
 
 ### Community 1 - "Humanizer: remove AI writing patterns"
 Cohesion: 0.05
@@ -222,8 +222,8 @@ Cohesion: 0.23
 Nodes (9): closeDrawer(), copyText(), formatMonthLabel(), loadArchive(), loadFallbackArchive(), openDrawer(), renderArchiveList(), setBackgroundInert() (+1 more)
 
 ### Community 3 - "Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`)"
-Cohesion: 0.20
-Nodes (9): 1. What Changed from v1 → v2, 2. Visual Craft Guardrails, 3. Color Tokens, 4. Typography Pairing & Scale (EN + zh-TW), 5. Layout Hierarchy & Responsive Behavior, 7. GitHub Pages Static Architecture (`*.namike.me`), Canvas & Study Tokens, Daily Bible Verse & Reflection — v2 Design Spec (`*.namike.me`) (+1 more)
+Cohesion: 0.18
+Nodes (10): 1. What Changed from v1 → v2, 2. Visual Craft Guardrails, 3. Color Tokens, 4. Typography Pairing & Scale (EN + zh-TW), 5. Layout Hierarchy & Responsive Behavior, 6. Interactive Features & Shortcuts, 7. GitHub Pages Static Architecture (`*.namike.me`), Canvas & Study Tokens (+2 more)
 
 ### Community 4 - "worker-configuration.d.ts"
 Cohesion: 0.00
@@ -287,7 +287,7 @@ Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryA
 
 ### Community 165 - "assets/chat.js"
 Cohesion: 0.06
-Nodes (56): A(), _acceptOpen(), _addListeners(), _clearTimeouts(), close(), _connect(), constructor(), De() (+48 more)
+Nodes (55): A(), _acceptOpen(), _addListeners(), _clearTimeouts(), close(), _connect(), constructor(), De() (+47 more)
 
 ### Community 166 - "init"
 Cohesion: 0.14

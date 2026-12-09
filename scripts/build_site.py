@@ -186,6 +186,8 @@ def load_and_validate_entry(path: Path) -> dict:
                 "title": require_non_empty_str(item, "title", where),
                 "body": require_non_empty_str(item, "body", where),
                 "source": require_non_empty_str(item, "source", where),
+                # Optional: the cited article's URL. 編者默想 cards have none.
+                "sourceUrl": require_url(item, "sourceUrl", where) if item.get("sourceUrl") else None,
             })
         if len({i["angle"] for i in life_items}) != len(life_items):
             raise ValueError(f"{source}: each 'life' angle may appear only once")
@@ -205,6 +207,7 @@ def load_and_validate_entry(path: Path) -> dict:
                 "title": require_non_empty_str(item, "title", where),
                 "body": require_non_empty_str(item, "body", where),
                 "source": require_non_empty_str(item, "source", where),
+                "sourceUrl": require_url(item, "sourceUrl", where) if item.get("sourceUrl") else None,
             })
 
     word_study = raw.get("wordStudy")
@@ -337,6 +340,12 @@ def render_page(
                 </li>"""
         for t in entry["tensions"]
     )
+    def source_html(w: dict) -> str:
+        if not w.get("sourceUrl"):
+            return esc(w["source"])
+        return (f'<a href="{esc(w["sourceUrl"])}" target="_blank" rel="noopener noreferrer">'
+                f'{esc(w["source"])}<span class="sr-only">（另開新視窗）</span></a>')
+
     life_html = "\n            ".join(
         f"""<article class="workplace-cell" data-angle="{esc(w['angle'])}">
               <div>
@@ -344,7 +353,7 @@ def render_page(
                 <h3 class="item-title">{esc(w['title'])}</h3>
                 <p class="item-body">{esc(w['body'])}</p>
               </div>
-              <div class="workplace-source">{esc(w['source'])}</div>
+              <div class="workplace-source">{source_html(w)}</div>
             </article>"""
         for w in entry["life"]
     )
