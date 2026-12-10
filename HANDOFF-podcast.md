@@ -1,101 +1,91 @@
-# Handoff: Daily Verse podcast (Option A: self-hosted RSS → Apple Podcasts / Spotify / CarPlay)
+# Handoff: Daily Verse podcast → Apple Podcasts / Spotify / CarPlay
 
-> Generated: 2026-12-10
+> Updated: 2026-12-10
 > Project: Daily Bible Verse (`/Users/mikewong/workspace/daily-verse`, live at https://verse.namike.me)
-> Status (2026-12-10): **feed live with 1 probe episode.** Built: R2 bucket `daily-verse-audio`, Worker route `/audio/<key>.mp3` (Range/206) in `worker/src/index.js`, optional `audio` field + `podcast.xml` in `scripts/build_site.py`, cover `assets/podcast-cover.jpg`. Episode 1 = probe mp3 at `audio/2026-12-10-v1.mp3`.
-> **Change from plan:** audio is served by the site Worker (R2 binding `AUDIO`) at `https://verse.namike.me/audio/…`, not a custom R2 domain (the domain needs a zone ID we couldn't fetch). Same domain, no extra DNS.
-> **Still to do:** step 2 automation (episode generation — see `skills/daily-verse-podcast/`), step 4 routine hook, owner email for Spotify (`PODCAST_OWNER_EMAIL` in `build_site.py`), registration (step 6).
-> Object keys are versioned (`-v1`): re-render = upload `-v2` and change `audio.url`; never change the `guid` (= date).
+> Status: **Working end to end.** Feed live, episode 1 plays in Apple Podcasts and CarPlay. User confirmed it with Follow a Show by URL. Not yet public on Apple or Spotify. New episodes are still a manual step.
 
 ## Goal
 
-Listen to each day's entry in the car. CarPlay cannot run the website or PWA. It does run podcast apps, so we publish one RSS feed. Apple Podcasts, Spotify, Pocket Casts and Overcast all read the feed and show it in CarPlay. New episodes then arrive automatically every day without any manual upload.
+Listen to each day's entry in the car. CarPlay can't run the website or PWA, but it does run podcast apps. So we publish one RSS feed that Apple Podcasts, Spotify, Pocket Casts and Overcast all read, and each shows it in CarPlay.
 
 ```
-entry JSON ──► script text ──► Fish Audio TTS ──► mp3 ──► R2 (audio.verse.namike.me)
-                                                      │
-build_site.py ──► podcast.xml (repo root, served as static asset) ◄── entry.audio {url,bytes,duration}
-                                                      │
-               Apple Podcasts / Spotify poll feed ──► phone ──► CarPlay
+entry JSON ──► zh-TW script ──► Fish Audio TTS (make_audio.py) ──► mp3
+                                                                   │ wrangler r2 object put
+                                                                   ▼
+                     R2 bucket daily-verse-audio ──► site Worker /audio/<key>.mp3 (Range/206)
+                                                                   ▲ enclosure url
+entry.audio {url,bytes,duration} ──► build_site.py ──► podcast.xml ──► podcast apps ──► CarPlay
 ```
 
-## Decisions already made
+## What's built (commit d790f04)
 
-- **Option A (self-hosted RSS)**, not Spotify for Creators hosting. Reason: Spotify for Creators needs a manual upload every day, while our own feed is automatic and reaches every app.
-- **Audio lives in R2, not git.** The repo is already about 441M, and committing a daily mp3 would keep growing it.
-- **No native iOS app.** A CarPlay audio entitlement and Swift app are out of scope.
-- **No website player for CarPlay.** The Media Session API only gives lock-screen controls and you can't browse episodes on the car screen. An `<audio>` tag on the day page is an optional extra.
+| Piece | Where | Notes |
+|---|---|---|
+| R2 bucket | `daily-verse-audio` (Cloudflare account of `wrangler whoami`) | holds `2026-12-10-v1.mp3` (probe, 64 kbps mono, 515342 bytes, 64 s) |
+| Audio serving | `worker/src/index.js` → `serveAudio()`; binding `AUDIO` in `wrangler.jsonc` | `GET/HEAD /audio/<key>.mp3`, single-range 206, 416 on bad range, `immutable` caching. Check: `node worker/test_range.mjs` |
+| Feed | `scripts/build_site.py` → `validate_audio()`, `render_podcast()`; output `podcast.xml` at repo root | Only entries with `audio` become episodes. `guid` = date. `pubDate` = 05:00 Europe/London. Includes `atom:link rel=self`. |
+| Entry field | `data/entries/2026-12-10.json` | `"audio": {"url": "https://verse.namike.me/audio/2026-12-10-v1.mp3", "bytes": 515342, "duration": 64}` |
+| Cover | `assets/podcast-cover.jpg` (1400×1400 RGB, no alpha), source `design/podcast-cover.svg` | Re-render: `rsvg-convert -w 1400 -h 1400 design/podcast-cover.svg -o c.png && magick c.png -background '#161412' -flatten -strip -quality 90 assets/podcast-cover.jpg` |
+| TTS tool | `skills/daily-verse-podcast/` (`SKILL.md`, `make_audio.py`) | Made in another session; **untracked, not committed yet**. Key from `FISH_API_KEY` or `--key-file`. Default model `s2.1-pro-free`, 64 kbps. |
 
-## Open decisions (ask the user before building)
+**Change from the original plan:** audio is served by the site Worker at `https://verse.namike.me/audio/…`, not by a custom R2 domain `audio.verse.namike.me`. Adding that domain needs the namike.me zone ID, which wasn't available. The Worker route uses the same domain and needs no extra DNS.
 
-1. **Episode content:** verse only (about 1 min), or verse + 默想 + life cards (about 5–8 min)? Default: verse zh + en, `snippet`, `contextParagraphs`, and one or two `life` cards.
-2. **Voice:** single narrator or two-host dialogue? Fish Audio S2 supports multi-speaker. Which `reference_id` voice?
-3. **Public or private:** submit to Apple Podcasts Connect and Spotify for Creators, or only follow by URL privately in Apple Podcasts?
-4. **Backfill** the existing 17 entries, or start from the first new day only?
-5. **Cover art:** a 1400–3000px square JPG/PNG. Can it be derived from `assets/icons/icon-512.png`, or should new art be made?
+## Add an episode (manual recipe, today)
 
-## Build steps
+```bash
+D=2026-12-11; V=v1
+# 1. script + mp3: follow skills/daily-verse-podcast/SKILL.md
+python3 -I skills/daily-verse-podcast/make_audio.py /path/script.txt /tmp/$D.mp3
+# 2. upload
+npx wrangler r2 object put daily-verse-audio/$D-$V.mp3 --file /tmp/$D.mp3 --content-type audio/mpeg --remote
+# 3. bytes + duration
+stat -f%z /tmp/$D.mp3; afinfo /tmp/$D.mp3 | grep duration     # round duration to int seconds
+# 4. append to data/entries/$D.json as the LAST key, without reformatting the file:
+#    "audio": {"url": "https://verse.namike.me/audio/$D-$V.mp3", "bytes": N, "duration": S}
+# 5. build, commit, push (Workers Builds deploys)
+python3 scripts/build_site.py
+```
 
-### 1. R2 bucket + public domain (one-time)
-- `npx wrangler r2 bucket create daily-verse-audio`
-- Connect the custom domain `audio.verse.namike.me` to the bucket (dashboard → R2 → bucket → Settings → Custom Domains). Don't use the `r2.dev` URL in production because it is rate-limited.
-- R2 public domains support HTTP Range requests (`206`), which Apple Podcasts requires. No Worker code is needed.
+**Edit the entry JSON by text insertion, not `json.dumps`.** The files use compact one-line objects in arrays, and re-dumping produces a big formatting-only diff.
 
-### 2. Generate audio (new script, e.g. `scripts/make_episode.py`, stdlib only like `build_site.py`)
-- Input: `data/entries/YYYY-MM-DD.json`. Fields available: `quoteZh`, `quoteEn`, `refZh`, `refEn`, `snippet`, `contextParagraphs[]`, `crossRefs[]`, `habits[]`, `tensions[]`, `life[]`.
-- Fish Audio TTS: `POST https://api.fish.audio/v1/tts`
-  - Headers: `Authorization: Bearer $FISH_AUDIO_API_KEY`, `Content-Type: application/json`, `model: s2.1-pro-free` (free). Avoid `s1`, which retires on 2026-12-31.
-  - Body: `text`, `reference_id`, `format: "mp3"`, `sample_rate: 44100`, `mp3_bitrate: 128`, `normalize: true`.
-  - S2 emotion tags use square brackets (`[calm]`), not S1-style parentheses. Multi-speaker uses `<|speaker:0|>` tags and an array `reference_id`.
-  - Rate limits are on concurrent requests, so send chunks sequentially.
-  - Re-check these details with `npx ctx7@latest docs` for Fish Audio before coding; they came from docs read on 2026-12-10.
-- Script language is zh-TW, plus the NIV verse in English if the user wants it.
-- Upload: `npx wrangler r2 object put daily-verse-audio/YYYY-MM-DD.mp3 --file <mp3> --content-type audio/mpeg --remote`
-- Compute `bytes` (file size) and `duration` (seconds). Duration: use `ffprobe` if available, otherwise estimate as bytes × 8 / 128000 for constant-bitrate 128kbps.
-- Write back to the entry JSON:
-  ```json
-  "audio": { "url": "https://audio.verse.namike.me/2026-12-10.mp3", "bytes": 2345678, "duration": 312 }
-  ```
-- Keep the API key out of the repo; read it from an env var.
+**Re-recording a day:** upload `-v2.mp3` and change only `audio.url`, `bytes` and `duration`. **Never change `guid`** (the date). Apps key episodes on it.
 
-### 3. Feed generation in `scripts/build_site.py`
-- `load_and_validate_entry()` (`scripts/build_site.py:117`): treat `audio` as optional. If present, validate that `url` is https and that `bytes` and `duration` are positive ints (reuse `require_url`).
-- In `build()` (`scripts/build_site.py:636`), after the root `index.html` write, generate `ROOT / "podcast.xml"` with `xml.etree.ElementTree` (no new deps). Add the `itunes` namespace `http://www.itunes.com/dtds/podcast-1.0.dtd`.
-  - Channel: `title` (晨光 · Daily Verse), `link` https://verse.namike.me/, `language` `zh-tw`, `description`, `itunes:author`, `itunes:image href`, `itunes:category text="Religion &amp; Spirituality"` › `Christianity`, `itunes:explicit` `false`, `itunes:type` `episodic`.
-  - Item: only entries that have `audio`, newest first. `title` (date + `refZh` / `refEn`), `guid isPermaLink="false"` = date (**never change it**, or apps re-download everything), `pubDate` (RFC 2822 via `email.utils.format_datetime`), `link` = day page URL, `description` = `snippet`, `enclosure url=… length=bytes type="audio/mpeg"`, `itunes:duration`.
-- Don't add `podcast.xml` to `.assetsignore`. It must be served at `https://verse.namike.me/podcast.xml`.
-- Optional: add `<link rel="alternate" type="application/rss+xml" href="podcast.xml">` to the page template.
+## Next work (in order)
 
-### 4. Hook into the daily routine
-- Update `skills/daily-verse-site-publishing/SKILL.md`: after step 7 (build and validate), run the episode script, then rebuild, then commit and push.
-- The episode script must be idempotent: skip the upload if the entry already has `audio`.
-- If TTS fails, publish the page anyway without `audio`. A missing episode must never block the daily verse.
+1. **Commit `skills/daily-verse-podcast/`.** It is currently untracked. Then update its "Not in this skill yet" section, because hosting and the feed are built now. Point it to the recipe above.
+2. **Hook into the daily routine.** In `skills/daily-verse-site-publishing/SKILL.md`, after step 7 (build and validate), add: write the script → `make_audio.py` → upload → add `audio` → rebuild. Rules:
+   - Skip if the entry already has `audio` (idempotent).
+   - If TTS or upload fails, publish the page anyway without `audio`. The daily verse must never wait on audio.
+   - The routine needs `FISH_API_KEY` available wherever it runs.
+3. **Optional helper script.** Steps 2–4 of the recipe could become `scripts/attach_audio.py <date> <mp3>`, which would upload, measure and insert the field. Worth doing once the routine runs it daily.
+4. **Public registration (needs the user):**
+   - **Spotify** needs an owner email in the feed for its verification code. Set `PODCAST_OWNER_EMAIL` in `scripts/build_site.py`; it is empty now, so `itunes:owner` is omitted. The email is public in the feed, so ask the user which address to use and never infer it. Then go to Spotify for Creators → "Find an existing podcast" → feed URL.
+   - **Apple:** Podcasts Connect → ＋ New Show → "Add a show with an RSS feed" → `https://verse.namike.me/podcast.xml`. Review takes about 1–3 days. Run its feed validation first; no external validator has been run yet.
+   - **Decide about the probe** before going public. Episode 1 is the probe recording; re-record it as `-v2` if it isn't final quality.
+5. **Open content decisions:**
+   - Episode length: about 1 minute now (verse + short reflection + prayer). Longer, with life cards?
+   - Single narrator (current voice `7f92f8afb8ec43bf81429cc1c9199cb1`) or two hosts?
+   - Backfill the 16 older entries?
+6. **Optional:** add `<link rel="alternate" type="application/rss+xml" href="/podcast.xml">` to the page template, and/or an `<audio>` player on day pages. The player changes JS/CSS, so bump `CACHE_NAME` in `sw.js`.
 
-### 5. Verify
-- `curl -sI https://verse.namike.me/podcast.xml` returns 200 with an XML content type.
-- `curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-1' https://audio.verse.namike.me/<date>.mp3` returns **206**.
-- Validate the feed in Podcasts Connect's validator or https://castfeedvalidator.com.
-- Private test: in the iPhone Podcasts app, choose Library → … → **Follow a Show by URL** and enter `https://verse.namike.me/podcast.xml`, then play in the car.
+## Verify (after any change)
 
-### 6. Publish (only if the user chooses public)
-- Apple: Podcasts Connect → New Show → RSS feed URL. Review takes about 1–3 days.
-- Spotify: Spotify for Creators → add an existing podcast by RSS feed. Ownership is verified by email, so the channel needs an `itunes:owner` → `itunes:email` (ask the user which address).
+```bash
+U=https://verse.namike.me
+curl -sI $U/podcast.xml | grep -iE '^(HTTP|content-type)'                 # 200, application/xml
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=0-1' $U/audio/<key>.mp3   # 206
+python3 -c "import xml.etree.ElementTree as E; E.parse('podcast.xml')"   # local well-formed
+node worker/test_range.mjs                                               # range parser
+```
+
+Workers Builds takes 1–2 minutes after a push. Static files (`podcast.xml`) go live before the Worker route does.
 
 ## Gotchas
 
-- `.assetsignore` controls what is publicly served from the repo root. New `HANDOFF*.md` files are ignored, but check any other new non-site file.
-- Service worker `sw.js` caches site assets. Podcast apps don't use it, so no bump is needed for the feed. Bump `CACHE_NAME` only if JS or CSS changes (for example, adding a player).
-- Apple caches feed artwork for a long time, so get the cover right before submitting.
-- `pubDate` should be the entry date in Europe/London time to match the site's notion of "today".
-- After code changes, run `graphify update .` (see `/Users/mikewong/CLAUDE.md`).
-
-## Files to touch
-
-| File | Change |
-|---|---|
-| `scripts/make_episode.py` (new) | entry → script → Fish Audio → R2 upload → write `audio` into the entry |
-| `scripts/build_site.py` | validate optional `audio`; write `podcast.xml` |
-| `data/entries/*.json` | gain an optional `audio` object |
-| `skills/daily-verse-site-publishing/SKILL.md` | add the episode step to the routine |
-| `assets/podcast-cover.jpg` (new) | 1400–3000px square cover art |
-| `README.md` | document the feed + R2 bucket |
+- `.assetsignore` decides what is public from the repo root. `HANDOFF*.md`, `worker/`, `scripts/`, `skills/` and `design/` are excluded. Any other new non-site file at the root becomes public.
+- Don't commit mp3s to git. The repo is about 441M already.
+- `scripts/__pycache__/build_site.cpython-314.pyc` is tracked and changes on every build. Leave it out of commits (`git checkout scripts/__pycache__`).
+- Apple caches cover art for a long time, so finalise the cover before public submission.
+- Fish Audio: S2 uses `[tag]` emotion tags; S1-style `(tag)` gets read aloud. `s1` retires on 2026-12-31. Rate limits are by concurrency, so generate sequentially.
+- After code changes, run `graphify update .`.
+- Older `HANDOFF.md` (the daily routine, from another session) is untracked; leave it alone.
