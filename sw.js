@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-verse-v10';
+const CACHE_NAME = 'daily-verse-v11';
 const CORE_ASSETS = [
   './',
   './manifest.webmanifest',
@@ -33,6 +33,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // Pastor chat agent: never cache or intercept (WebSocket upgrades, history).
   if (url.pathname.startsWith('/agents/')) return;
+  // Podcast audio: range requests (206) can't be cached; let the browser stream it.
+  if (url.pathname.startsWith('/audio/')) return;
 
   const isNetworkFirst =
     request.mode === 'navigate' ||

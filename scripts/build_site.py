@@ -376,6 +376,19 @@ def render_page(
     favicon_ver = asset_hash("assets/icons/favicon.svg")
     apple_ver = asset_hash("assets/icons/apple-touch-icon.png")
 
+    audio = entry.get("audio")
+    audio_html = ""
+    if audio:  # ponytail: native <audio>, gives seek bar + lock-screen controls for free
+        mins, secs = divmod(audio["duration"], 60)
+        audio_html = f"""
+          <figure class="hero-audio">
+            <figcaption>收聽今日靈修 <span class="tabular">{mins}:{secs:02d}</span></figcaption>
+            <audio controls preload="none" src="{esc(audio['url'])}">
+              <a href="{esc(audio['url'])}">下載音檔</a>
+            </audio>
+          </figure>
+"""
+
     prev_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
     next_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'
 
@@ -546,6 +559,7 @@ def render_page(
 
           <blockquote class="hero-quote-en" id="heroQuoteEn" lang="en">{esc(entry['quoteEn'])}</blockquote>
 
+{audio_html}
           <div class="hero-footer">
             <p class="hero-ref-group">
               <a class="hero-ref-link" id="heroLinkZh" href="{esc(entry['linkZh'])}" target="_blank" rel="noopener noreferrer">

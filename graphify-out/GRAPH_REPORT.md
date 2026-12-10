@@ -1,17 +1,17 @@
 # Graph Report - daily-verse  (2026-12-10)
 
 ## Corpus Check
-- 39 files · ~231,861 words
+- 39 files · ~231,820 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
 
 ## Summary
-- 2251 nodes · 2523 edges · 177 communities (31 shown, 146 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.87)
+- 2245 nodes · 2518 edges · 177 communities (31 shown, 146 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `21943833`
+- Built from commit: `17839f7c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -188,7 +188,7 @@
 - dependencies
 - smoke.mjs
 - devDependencies
-- Build steps
+- Handoff: Daily Verse podcast → Apple Podcasts / Spotify / CarPlay
 - Handoff
 - main
 - load_and_validate_entry
@@ -215,8 +215,8 @@
   HANDOFF.md → skills/daily-verse-podcast/make_audio.py
 - `Goal` --references--> `main()`  [INFERRED]
   HANDOFF.md → skills/daily-verse-podcast/make_audio.py
-- `晨光 · Daily Bible Verse (`EN` + `zh-TW`)` --references--> `main()`  [INFERRED]
-  README.md → skills/daily-verse-podcast/make_audio.py
+- `What's built (commit d790f04)` --references--> `render_podcast()`  [INFERRED]
+  HANDOFF-podcast.md → scripts/build_site.py
 
 ## Import Cycles
 - None detected.
@@ -331,17 +331,17 @@ Nodes (4): client, history, questions, agents
 Cohesion: 0.40
 Nodes (5): devDependencies, esbuild, partysocket, typescript, wrangler
 
-### Community 172 - "Build steps"
-Cohesion: 0.15
-Nodes (12): 1. R2 bucket + public domain (one-time), 2. Generate audio (new script, e.g. `scripts/make_episode.py`, stdlib only like `build_site.py`), 4. Hook into the daily routine, 5. Verify, 6. Publish (only if the user chooses public), Build steps, Decisions already made, Files to touch (+4 more)
+### Community 172 - "Handoff: Daily Verse podcast → Apple Podcasts / Spotify / CarPlay"
+Cohesion: 0.29
+Nodes (6): Add an episode (manual recipe, today), Goal, Gotchas, Handoff: Daily Verse podcast → Apple Podcasts / Spotify / CarPlay, Next work (in order), Verify (after any change)
 
 ### Community 173 - "Handoff"
 Cohesion: 0.18
 Nodes (10): Current Best Theory, Current State, Dependencies in Run Order, Files in Play, Goal, Handoff, Key Constraints, Memory Pointers (+2 more)
 
 ### Community 175 - "load_and_validate_entry"
-Cohesion: 0.31
-Nodes (6): 3. Feed generation in `scripts/build_site.py`, bible_permalink(), load_and_validate_entry(), require_non_empty_str(), require_url(), validate_audio()
+Cohesion: 0.28
+Nodes (6): What's built (commit d790f04), bible_permalink(), load_and_validate_entry(), require_non_empty_str(), require_url(), validate_audio()
 
 ### Community 176 - "daily-verse-podcast/SKILL.md"
 Cohesion: 0.50
@@ -349,7 +349,7 @@ Nodes (3): Example script (2026-12-10, James 1:17), Not in this skill yet, Proce
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `esbuild`, `typescript`, `wrangler`, `RFC-5246`, `RFC-2253` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1854 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1849 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions

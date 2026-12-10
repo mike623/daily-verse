@@ -392,6 +392,25 @@ main {
   color: var(--hero-fg-muted);
 }
 
+.hero-audio {
+  margin: clamp(20px, 3vw, 28px) 0 0;
+}
+
+.hero-audio figcaption {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--hero-fg-muted);
+  margin-bottom: 8px;
+}
+
+.hero-audio audio {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: 40px;
+  color-scheme: dark; /* hero is dark in both site themes */
+}
+
 .hero-footer {
   margin-top: clamp(24px, 3.8vw, 36px);
   padding-top: 18px;
