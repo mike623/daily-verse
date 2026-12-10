@@ -11,6 +11,10 @@
   ],
   // Static site = repo root; .assetsignore keeps scripts/skills/design/worker
   // out. Config lives at root so Workers Builds (root dir "/") picks it up. Worker only runs when no asset matches.
+  // Podcast mp3s (served by the Worker at /audio/<key>.mp3 with Range support).
+  "r2_buckets": [
+    { "binding": "AUDIO", "bucket_name": "daily-verse-audio" }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

@@ -1,17 +1,17 @@
-# Graph Report - daily-verse  (2026-12-09)
+# Graph Report - daily-verse  (2026-12-10)
 
 ## Corpus Check
-- 33 files · ~225,543 words
+- 39 files · ~231,861 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
+- Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .css 3, .jsonc 2)
 
 ## Summary
-- 2201 nodes · 2457 edges · 172 communities (26 shown, 146 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.85)
+- 2251 nodes · 2523 edges · 177 communities (31 shown, 146 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `83a93720`
+- Built from commit: `21943833`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,6 +27,7 @@
 - 晨光 · Daily Bible Verse (`EN` + `zh-TW`)
 - Event
 - WebSocketRequestResponsePair
+- index.js
 - ArtifactsRepo
 - Console
 - TransformStream
@@ -187,6 +188,11 @@
 - dependencies
 - smoke.mjs
 - devDependencies
+- Build steps
+- Handoff
+- main
+- load_and_validate_entry
+- daily-verse-podcast/SKILL.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `init()` - 29 edges
@@ -203,15 +209,23 @@
 ## Surprising Connections (you probably didn't know these)
 - `6. Interactive Features & Shortcuts` --references--> `A()`  [INFERRED]
   design/mock/DESIGN.md → assets/chat.js
+- `Current State` --references--> `main()`  [INFERRED]
+  HANDOFF.md → skills/daily-verse-podcast/make_audio.py
+- `Dependencies in Run Order` --references--> `main()`  [INFERRED]
+  HANDOFF.md → skills/daily-verse-podcast/make_audio.py
+- `Goal` --references--> `main()`  [INFERRED]
+  HANDOFF.md → skills/daily-verse-podcast/make_audio.py
+- `晨光 · Daily Bible Verse (`EN` + `zh-TW`)` --references--> `main()`  [INFERRED]
+  README.md → skills/daily-verse-podcast/make_audio.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (172 total, 146 thin omitted)
+## Communities (177 total, 146 thin omitted)
 
 ### Community 0 - "build_site.py"
-Cohesion: 0.17
-Nodes (10): asset_hash(), bible_permalink(), build(), esc(), load_and_validate_entry(), render_page(), source_html(), render_word_study() (+2 more)
+Cohesion: 0.16
+Nodes (7): asset_hash(), build(), esc(), render_page(), source_html(), render_podcast(), render_word_study()
 
 ### Community 1 - "Humanizer: remove AI writing patterns"
 Cohesion: 0.05
@@ -248,6 +262,10 @@ Nodes (3): Build & Deploy, Structure, 晨光 · Daily Bible Verse (`EN` + `zh-TW
 ### Community 9 - "Event"
 Cohesion: 0.04
 Nodes (12): CloseEvent, CustomEvent, EmailEvent, ErrorEvent, Event, ExtendableEvent, FetchEvent, MessageEvent (+4 more)
+
+### Community 11 - "index.js"
+Cohesion: 0.53
+Nodes (3): fetch(), parseRange(), serveAudio()
 
 ### Community 12 - "ArtifactsRepo"
 Cohesion: 0.07
@@ -313,16 +331,32 @@ Nodes (4): client, history, questions, agents
 Cohesion: 0.40
 Nodes (5): devDependencies, esbuild, partysocket, typescript, wrangler
 
+### Community 172 - "Build steps"
+Cohesion: 0.15
+Nodes (12): 1. R2 bucket + public domain (one-time), 2. Generate audio (new script, e.g. `scripts/make_episode.py`, stdlib only like `build_site.py`), 4. Hook into the daily routine, 5. Verify, 6. Publish (only if the user chooses public), Build steps, Decisions already made, Files to touch (+4 more)
+
+### Community 173 - "Handoff"
+Cohesion: 0.18
+Nodes (10): Current Best Theory, Current State, Dependencies in Run Order, Files in Play, Goal, Handoff, Key Constraints, Memory Pointers (+2 more)
+
+### Community 175 - "load_and_validate_entry"
+Cohesion: 0.31
+Nodes (6): 3. Feed generation in `scripts/build_site.py`, bible_permalink(), load_and_validate_entry(), require_non_empty_str(), require_url(), validate_audio()
+
+### Community 176 - "daily-verse-podcast/SKILL.md"
+Cohesion: 0.50
+Nodes (3): Example script (2026-12-10, James 1:17), Not in this skill yet, Procedure
+
 ## Knowledge Gaps
 - **13 isolated node(s):** `esbuild`, `typescript`, `wrangler`, `RFC-5246`, `RFC-2253` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1827 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1854 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `agents` connect `smoke.mjs` to `index.ts`, `package.json`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `init()` (e.g. with `client/chat.js` and `open()`) actually correct?**
   _`init()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `esbuild`, `typescript`, `wrangler` to the rest of the system?**
@@ -330,7 +364,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Humanizer: remove AI writing patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Why does `q()` connect `assets/chat.js` to `smoke.mjs`?**
-  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `fe()` (e.g. with `assets/chat.js` and `I()`) actually correct?**
   _`fe()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `worker-configuration.d.ts` be split into smaller, more focused modules?**

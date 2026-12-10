@@ -8,12 +8,19 @@ import hashlib
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
+from email.utils import format_datetime
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENTRIES_DIR = ROOT / "data" / "entries"
 INDEX_JSON_PATH = ROOT / "data" / "index.json"
+PODCAST_PATH = ROOT / "podcast.xml"
+SITE_URL = "https://verse.namike.me/"
+# Spotify for Creators verifies ownership by emailing this address; it is public in the feed.
+PODCAST_OWNER_EMAIL = ""
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS_ZH = ("週一", "週二", "週三", "週四", "週五", "週六", "週日")
@@ -263,7 +270,76 @@ def load_and_validate_entry(path: Path) -> dict:
         "habits": [{"title": h["title"].strip(), "body": h["body"].strip()} for h in habits],
         "tensions": [{"title": t["title"].strip(), "body": t["body"].strip()} for t in tensions],
         "life": life_items,
+        "audio": validate_audio(raw.get("audio"), source),
     }
+
+
+def validate_audio(audio: object, source: str) -> dict | None:
+    """Optional podcast episode: {"url": https mp3, "bytes": int, "duration": seconds}."""
+    if audio is None:
+        return None
+    if not isinstance(audio, dict):
+        raise ValueError(f"{source}: 'audio' must be an object")
+    url = require_url(audio, "url", source)
+    if not url.startswith("https://"):
+        raise ValueError(f"{source}: audio.url must be https")
+    for key in ("bytes", "duration"):
+        if not isinstance(audio.get(key), int) or audio[key] <= 0:
+            raise ValueError(f"{source}: audio.{key} must be a positive integer")
+    return {"url": url, "bytes": audio["bytes"], "duration": audio["duration"]}
+
+
+def render_podcast(entries: list[dict]) -> bytes:
+    """RSS 2.0 + iTunes tags; only entries with audio become episodes."""
+    itunes = "http://www.itunes.com/dtds/podcast-1.0.dtd"
+    atom = "http://www.w3.org/2005/Atom"
+    ET.register_namespace("itunes", itunes)
+    ET.register_namespace("atom", atom)
+    it = lambda tag: f"{{{itunes}}}{tag}"
+
+    def sub(parent, tag, text=None, **attrs):
+        el = ET.SubElement(parent, tag, attrs)
+        if text is not None:
+            el.text = text
+        return el
+
+    rss = ET.Element("rss", {"version": "2.0"})
+    ch = sub(rss, "channel")
+    sub(ch, f"{{{atom}}}link", href=SITE_URL + "podcast.xml", rel="self", type="application/rss+xml")
+    sub(ch, "title", "晨光 · Daily Verse")
+    sub(ch, "link", SITE_URL)
+    sub(ch, "language", "zh-tw")
+    description = "每日一節雙語聖經經文與默想（繁體中文 CUNP-神 · English NIV），適合通勤與開車收聽。"
+    sub(ch, "description", description)
+    sub(ch, it("summary"), description)
+    sub(ch, it("author"), "晨光 Daily Verse")
+    sub(ch, it("image"), href=SITE_URL + "assets/podcast-cover.jpg")
+    cat = sub(ch, it("category"), text="Religion & Spirituality")
+    sub(cat, it("category"), text="Christianity")
+    sub(ch, it("explicit"), "false")
+    sub(ch, it("type"), "episodic")
+    if PODCAST_OWNER_EMAIL:
+        owner = sub(ch, it("owner"))
+        sub(owner, it("name"), "晨光 Daily Verse")
+        sub(owner, it("email"), PODCAST_OWNER_EMAIL)
+
+    london = ZoneInfo("Europe/London")
+    for e in entries:
+        a = e["audio"]
+        if not a:
+            continue
+        item = sub(ch, "item")
+        sub(item, "title", f"{e['dateDot']} {e['refZh']} · {e['refEn']}")
+        sub(item, "description", e["snippet"])
+        sub(item, "link", SITE_URL + e["path"])
+        sub(item, "guid", e["date"], isPermaLink="false")  # never change: apps key episodes on it
+        pub = dt.datetime.combine(dt.date.fromisoformat(e["date"]), dt.time(5, 0), london)
+        sub(item, "pubDate", format_datetime(pub))
+        sub(item, "enclosure", url=a["url"], length=str(a["bytes"]), type="audio/mpeg")
+        sub(item, it("duration"), str(a["duration"]))
+        sub(item, it("explicit"), "false")
+    ET.indent(rss)
+    return ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
 def render_word_study(ws: dict | None) -> str:
@@ -674,6 +750,7 @@ def build() -> None:
     latest_older = entries[1] if len(entries) > 1 else None
     root_html = render_page(latest, older=latest_older, newer=None, archive_manifest=manifest, base="./")
     (ROOT / "index.html").write_text(root_html, encoding="utf-8")
+    PODCAST_PATH.write_bytes(render_podcast(entries))
 
     print(f"Built {len(entries)} archive page(s) + root index.html (latest: {latest['date']} {latest['refZh']} / {latest['refEn']})")
     for rel in built_paths:

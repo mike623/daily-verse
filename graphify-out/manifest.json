@@ -90,15 +90,15 @@
     "semantic_hash": ""
   },
   "data/index.json": {
-    "mtime": 1796814585.1612024,
-    "seen": 1796814594.977726,
-    "ast_hash": "de8458e07878affa082cc7b668b5797c",
+    "mtime": 1796932921.054115,
+    "seen": 1796932923.398108,
+    "ast_hash": "184d0395dd8a8e3478699a1ebfee4e73",
     "semantic_hash": ""
   },
   "scripts/build_site.py": {
-    "mtime": 1796814092.061357,
-    "seen": 1796814594.977726,
-    "ast_hash": "f4e20cf65f99932d69e2134a4e778e5d",
+    "mtime": 1796932909.1570902,
+    "seen": 1796932923.398108,
+    "ast_hash": "405070668d475970c0fa27ea7f86aa11",
     "semantic_hash": ""
   },
   "sw.js": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "worker/src/index.js": {
-    "mtime": 1796680761.5639675,
-    "seen": 1796680865.26806,
-    "ast_hash": "cb5fcc2ee209dd0e47f96671b2cbc322",
+    "mtime": 1796932872.1609857,
+    "seen": 1796932923.39811,
+    "ast_hash": "5974fb4bd22062c51f9ad3f4f136e2b9",
     "semantic_hash": ""
   },
   "README.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796814585.1672287,
-    "seen": 1796814594.97773,
-    "ast_hash": "39c9bc61f9a4f5dc96ed1c4e3e427484",
+    "mtime": 1796932921.0621216,
+    "seen": 1796932923.3981152,
+    "ast_hash": "f0e39fe6d34d8026967012a68015ebb0",
     "semantic_hash": ""
   },
   "skills/daily-verse-site-publishing/SKILL.md": {
@@ -150,87 +150,87 @@
     "semantic_hash": ""
   },
   "verse/2026/11/24/index.html": {
-    "mtime": 1796814585.16699,
-    "seen": 1796814594.9777322,
-    "ast_hash": "1635862452c1eefb0f1028087f0f16e6",
+    "mtime": 1796932921.0613205,
+    "seen": 1796932923.398117,
+    "ast_hash": "aaed53c4633d8477919b1de9a718cc6d",
     "semantic_hash": ""
   },
   "verse/2026/11/25/index.html": {
-    "mtime": 1796814585.1667573,
-    "seen": 1796814594.9777331,
-    "ast_hash": "a2308abe7855230f2cd27f29fdff0f8f",
+    "mtime": 1796932921.0606606,
+    "seen": 1796932923.398117,
+    "ast_hash": "e91c1a68ea442bd7371b6b537a7865a9",
     "semantic_hash": ""
   },
   "verse/2026/11/26/index.html": {
-    "mtime": 1796814585.1664932,
-    "seen": 1796814594.9777331,
-    "ast_hash": "62296e03fdfb5613783aacadecdb9157",
+    "mtime": 1796932921.0602148,
+    "seen": 1796932923.3981178,
+    "ast_hash": "db077cdac18722dfe89e93b81888264f",
     "semantic_hash": ""
   },
   "verse/2026/11/27/index.html": {
-    "mtime": 1796814585.1662095,
-    "seen": 1796814594.9777331,
-    "ast_hash": "97dd5d16cf451c4652cb8efb8eebdfd9",
+    "mtime": 1796932921.0597966,
+    "seen": 1796932923.3981178,
+    "ast_hash": "6d6e90d5a3bbde19f8a7fe4d9f115810",
     "semantic_hash": ""
   },
   "verse/2026/11/28/index.html": {
-    "mtime": 1796814585.1659298,
-    "seen": 1796814594.9777339,
-    "ast_hash": "66de77b1530ad326e2bf874fb9ba2b14",
+    "mtime": 1796932921.0594501,
+    "seen": 1796932923.398119,
+    "ast_hash": "a6d7fe73329a91516f0168c632bf9dfc",
     "semantic_hash": ""
   },
   "verse/2026/11/29/index.html": {
-    "mtime": 1796814585.165638,
-    "seen": 1796814594.9777339,
-    "ast_hash": "597423000166fc0a9f7b93e52ee5d9af",
+    "mtime": 1796932921.0591507,
+    "seen": 1796932923.398119,
+    "ast_hash": "d39774ed4cd41c594ffb18b5a408f817",
     "semantic_hash": ""
   },
   "verse/2026/11/30/index.html": {
-    "mtime": 1796814585.165305,
-    "seen": 1796814594.9777348,
-    "ast_hash": "c1737609c5a1ce65027a582aa605d792",
+    "mtime": 1796932921.0587451,
+    "seen": 1796932923.39812,
+    "ast_hash": "3e9b555bbf241fe0781fa1da85eef059",
     "semantic_hash": ""
   },
   "verse/2026/12/01/index.html": {
-    "mtime": 1796814585.164894,
-    "seen": 1796814594.9777348,
-    "ast_hash": "85d645287f0fefe41c615c8dadd78afa",
+    "mtime": 1796932921.0584667,
+    "seen": 1796932923.39812,
+    "ast_hash": "4dff015b68467832fb67ca2cc9066703",
     "semantic_hash": ""
   },
   "verse/2026/12/02/index.html": {
-    "mtime": 1796814585.1645746,
-    "seen": 1796814594.977736,
-    "ast_hash": "175d466917d2825785b36fc739de2a93",
+    "mtime": 1796932921.0581527,
+    "seen": 1796932923.3981209,
+    "ast_hash": "31bcd083e6f612578887ff6537f7c9da",
     "semantic_hash": ""
   },
   "verse/2026/12/03/index.html": {
-    "mtime": 1796814585.164294,
-    "seen": 1796814594.977736,
-    "ast_hash": "be3d26f7171989b0db657e10ee523fe8",
+    "mtime": 1796932921.0576308,
+    "seen": 1796932923.3981209,
+    "ast_hash": "7576144adabac1a3d5a889a130c41e0e",
     "semantic_hash": ""
   },
   "verse/2026/12/04/index.html": {
-    "mtime": 1796814585.1640205,
-    "seen": 1796814594.977737,
-    "ast_hash": "880f5e6e404829c5a3cf04810f7cfd02",
+    "mtime": 1796932921.0572622,
+    "seen": 1796932923.398122,
+    "ast_hash": "1cd2ef52bb58eb2819c340a9a3368fe3",
     "semantic_hash": ""
   },
   "verse/2026/12/05/index.html": {
-    "mtime": 1796814585.163729,
-    "seen": 1796814594.977737,
-    "ast_hash": "93708841b75118d555d23695130542df",
+    "mtime": 1796932921.0568569,
+    "seen": 1796932923.398122,
+    "ast_hash": "4a6c73cd82ccbc09e0dcacbeb8203da2",
     "semantic_hash": ""
   },
   "verse/2026/12/06/index.html": {
-    "mtime": 1796814585.1634119,
-    "seen": 1796814594.977737,
-    "ast_hash": "21ea4bf95035f2ac9bd1c91245225b2d",
+    "mtime": 1796932921.0565293,
+    "seen": 1796932923.398123,
+    "ast_hash": "048a4002254f8621d01a6530140d91ec",
     "semantic_hash": ""
   },
   "verse/2026/12/07/index.html": {
-    "mtime": 1796814585.1631165,
-    "seen": 1796814594.977738,
-    "ast_hash": "6fb960420444feb164f2a301acd6c663",
+    "mtime": 1796932921.056058,
+    "seen": 1796932923.398123,
+    "ast_hash": "8353e1709fd2dc27c98b39cd22aa1073",
     "semantic_hash": ""
   },
   "assets/icons/apple-touch-icon.png": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "verse/2026/12/08/index.html": {
-    "mtime": 1796814585.162817,
-    "seen": 1796814594.977738,
-    "ast_hash": "4b741dd8ec79375e93cc38729faaad96",
+    "mtime": 1796932921.0556102,
+    "seen": 1796932923.398124,
+    "ast_hash": "97b34bbe0d084d254b0c5db1d126c59c",
     "semantic_hash": ""
   },
   "agent/client/chat.js": {
@@ -402,9 +402,63 @@
     "semantic_hash": ""
   },
   "verse/2026/12/09/index.html": {
-    "mtime": 1796814585.162427,
-    "seen": 1796814594.977739,
-    "ast_hash": "493750589a8c9183cca6a509ecc0f418",
+    "mtime": 1796932921.0551577,
+    "seen": 1796932923.398124,
+    "ast_hash": "9acd92240fef0a6c78db21c169065141",
+    "semantic_hash": ""
+  },
+  "data/entries/2026-12-10.json": {
+    "mtime": 1796932920.9708421,
+    "seen": 1796932923.3981068,
+    "ast_hash": "cebba0e8b8ddcd87b9d2634cefabcd83",
+    "semantic_hash": ""
+  },
+  "skills/daily-verse-podcast/make_audio.py": {
+    "mtime": 1796932326.5622654,
+    "seen": 1796932379.576038,
+    "ast_hash": "5b64d129d5cae0af1372262fdda2d34d",
+    "semantic_hash": ""
+  },
+  "HANDOFF-podcast.md": {
+    "mtime": 1796931713.0146644,
+    "seen": 1796932379.57604,
+    "ast_hash": "ce4ad3a2f3b073ebb6429f7e7d07f1be",
+    "semantic_hash": ""
+  },
+  "HANDOFF.md": {
+    "mtime": 1796850182.0294764,
+    "seen": 1796932379.576041,
+    "ast_hash": "aaa99f7d8e3a124271a2883d75878ec6",
+    "semantic_hash": ""
+  },
+  "skills/daily-verse-podcast/SKILL.md": {
+    "mtime": 1796932339.5526645,
+    "seen": 1796932379.576044,
+    "ast_hash": "1386d919a78c81ac6e9169879680e08c",
+    "semantic_hash": ""
+  },
+  "verse/2026/12/10/index.html": {
+    "mtime": 1796932921.05469,
+    "seen": 1796932923.3981252,
+    "ast_hash": "8aed1a8bae07222894883fea9df21f05",
+    "semantic_hash": ""
+  },
+  "worker/test_range.mjs": {
+    "mtime": 1796932876.4233835,
+    "seen": 1796932923.3981109,
+    "ast_hash": "7a6a4991768b283b6027d402db26fca8",
+    "semantic_hash": ""
+  },
+  "assets/podcast-cover.jpg": {
+    "mtime": 1796932889.120309,
+    "seen": 1796932923.39813,
+    "ast_hash": "75336b90e39ba4a015007a6c59af7251",
+    "semantic_hash": ""
+  },
+  "design/podcast-cover.svg": {
+    "mtime": 1796932888.7626083,
+    "seen": 1796932923.398137,
+    "ast_hash": "104fd7150560ea09e69f634d085dbe7d",
     "semantic_hash": ""
   }
 }
