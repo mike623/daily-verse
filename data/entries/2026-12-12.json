@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-12",
+  "chapterVerse": "7:7",
+  "refZh": "馬太福音 7:7",
+  "versionZh": "CUNP-神",
+  "quoteZh": "你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/MAT.7.7.CUNP-%E7%A5%9E",
+  "refEn": "Matthew 7:7",
+  "versionEn": "NIV",
+  "quoteEn": "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/MAT.7.7.NIV",
+  "snippet": "耶穌在登山寶訓中鼓勵門徒向天父祈求、尋找並叩門。接下來祂以父母給孩子好東西作比喻；這段話邀請人持續尋求，也讓人誠實面對祈求未按期待成就的時候。",
+  "wordStudy": null,
+  "contextHeading": "在天父面前持續祈求",
+  "contextParagraphs": [
+    "馬太福音五至七章記載耶穌的登山寶訓。第七章先提醒人不要論斷，又勸人祈求、尋找、叩門；7:9–11 隨後用父母給孩子食物的例子，談天父賜好東西給求祂的人。",
+    "這句話鼓勵門徒持續親近上帝，並沒有說每項願望都會照人的時間或方式實現。路加福音 11:9–13 也記載相近教導，並把祈求連到天父賜下聖靈；雅各書 1:5 談缺少智慧時可以求上帝。"
+  ],
+  "crossRefs": [
+    {"ref":"馬太福音 7:9–11","note":"耶穌以父母不會拿石頭或蛇給孩子作比喻，說明天父更會把好東西給求祂的人。"},
+    {"ref":"路加福音 11:9–13","note":"路加記載耶穌相近的祈求、尋找、叩門教導，並以天父賜下聖靈作結。"},
+    {"ref":"雅各書 1:5","note":"雅各勸缺少智慧的人向厚賜眾人、也不斥責人的上帝祈求。"},
+    {"ref":"馬太福音 6:9–13","note":"耶穌教門徒禱告，內容包括求天父的旨意成就、賜日用飲食並免我們的債。"},
+    {"ref":"約翰福音 16:24","note":"耶穌鼓勵門徒奉祂的名祈求，使他們的喜樂可以滿足。"}
+  ],
+  "habits": [
+    {"title":"把一個真實需要說清楚","body":"找個安靜時刻，用自己的話向上帝說出一件現在掛心的事，也可以寫下自己盼望得到的幫助。"},
+    {"title":"為別人的需要代禱","body":"想起一位正在面對難處的人，可以先問他願不願意分享，再為他祈求，並看看有沒有實際能提供的支持。"},
+    {"title":"祈求智慧後踏出一步","body":"若問題需要決定，可以求智慧，再列出一個今天能做的小步驟；也可找可信任的人一起商量。"}
+  ],
+  "tensions": [
+    {"title":"祈求沒有保證照願望成就","body":"耶穌接着談天父賜好東西，沒有承諾每項請求都會按我們預想的方式實現。失望時可以坦白說出感受，也為下一步尋求支持。"},
+    {"title":"等候的時間可能很難熬","body":"持續尋求不代表人不會疲倦，也不要求把痛苦藏起來。可以讓可信任的人知道自己正在等什麼，並尋找當下可用的幫助。"},
+    {"title":"有些門仍然沒有打開","body":"遇到拒絕或失去時，這節經文不能用來責怪當事人祈求不夠。可以哀悼失落，並重新分辨眼前有哪些選擇。"}
+  ],
+  "life": [
+    {"angle":"inner","title":"掛心的事多到不知道怎麼開口","body":"Cru 的文章整理了人對禱告的疑問，也提醒祈禱可以包含誠實的問題和對結果的交託。可以先用一句自己的話說出最掛心的事；若焦慮持續影響生活，找醫師或諮商師也可以是照顧自己的方式。","source":"參考來源：Cru（cru.org）的〈Honest Answers to Tough Questions About Prayer〉","sourceUrl":"https://www.cru.org/us/en/train-and-grow/spiritual-growth/prayer/honest-answers-to-tough-questions-about-prayer.html"},
+    {"angle":"community","title":"朋友遇到難處時，不確定怎麼陪伴","body":"NewSpring Church 的文章談到群體禱告如何讓人彼此鼓勵與支持，也指出禱告不該被當成操控結果的方式。可以先問朋友希望你怎麼陪，再為他祈求或提供一項具體幫助。","source":"參考來源：NewSpring Church（newspring.cc）的〈Why Christians pray together, not just in private〉","sourceUrl":"https://newspring.cc/articles/why-christians-pray-together-not-just-in-private"},
+    {"angle":"family","title":"家人想一起禱告，卻怕說得不夠好","body":"24-7 Prayer International 的家庭靈修以簡單步驟帶領家人一起讀經、祈求，也留意祈求未如所願時的感受。可以各自說一件盼望或擔心的事，再用簡短的話彼此代禱。","source":"參考來源：24-7 Prayer International（24-7prayer.com）的〈Ask, Seek, Knock〉","sourceUrl":"https://www.24-7prayer.com/lff-devotional/ask-seek-knock/"}
+  ],
+  "audio": {"url": "https://verse.namike.me/audio/2026-12-12-v1.mp3", "bytes": 411688, "duration": 51}
+}
