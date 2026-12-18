@@ -33,9 +33,10 @@
     {"title":"看不見的盼望需要群體陪伴","body":"一個人長期等待時，持守可能很不容易。和可信任的朋友或教會群體談談，也能讓人不必獨自承擔。"}
   ],
   "life": [
-    {"angle":"inner","title":"容許自己仍有疑問","body":"經文談的是未見之事，因此等待時出現疑問並不奇怪。可以把掛心的事寫下來，帶著它禱告，也找可信任的人談談。","source":"編者默想"},
-    {"angle":"suffering","title":"陪伴正在等候的人","body":"面對病況、工作或家庭消息尚未明朗的朋友，可以先陪他走過今天。聆聽和實際陪伴，比替他預告結果更踏實。","source":"編者默想"},
-    {"angle":"community","title":"把盼望說成彼此能承擔的話","body":"在家人或小組中分享一件正在盼望、也尚未確定的事。彼此代禱時，也保留空間讓人說出失望和疲憊。","source":"編者默想"},
-    {"angle":"family","title":"一起走下一小步","body":"若家人正等候一個重要決定，問問今天有哪件小事需要協助。信心的操練有時就是一起處理眼前能做的事。","source":"編者默想"}
-  ]
+    {"angle":"inner","title":"容許自己仍有疑問","body":"NHS Every Mind Matters 的「擔憂時間」做法建議把擔心寫下來，安排一小段固定時間處理，並分辨哪些問題能採取行動。面對未明朗的事，可以逐項記下待處理的事；若焦慮持續影響生活，也可向醫師或輔導員求助。","source":"NHS Every Mind Matters: Tackling your worries","sourceUrl":"https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/"},
+    {"angle":"suffering","title":"陪伴正在等候的人","body":"Marie Curie 的指引建議關心末期病患時主動傳訊問候、詢問感受，或安排見面，也可按對方需要提供實際協助。若身邊有人正等候病況消息，可以先傳訊關心並聽他說，不替結果作保證。","source":"Marie Curie: Supporting someone with a terminal illness","sourceUrl":"https://www.mariecurie.org.uk/information/getting-care/supporting-someone-with-terminal-illness"},
+    {"angle":"community","title":"把盼望說成彼此能承擔的話","body":"世界衛生組織社會連結委員會的二〇二五年報告將社區方案列為促進人際連結的方法之一。若你正面對未明朗的事，可以找一項合適的社區或小組活動參加，讓自己保持與人接觸。","source":"WHO: From loneliness to social connection: charting a path to healthier societies","sourceUrl":"https://www.who.int/groups/commission-on-social-connection/report/"},
+    {"angle":"family","title":"一起走下一小步","body":"Relate 的家庭諮商介紹說，諮商師會鼓勵家庭成員按意願分享感受，也指出家人面對變化時，互相支持有助度過難關。若家中正在等候重要決定，可以安排一次談話，讓每個人說出自己的感受。","source":"Relate: Family Counselling","sourceUrl":"https://www.relate.org.uk/what-we-do/counselling/family-counselling"}
+  ],
+  "audio": {"url": "https://verse.namike.me/audio/2026-12-18-v1.mp3", "bytes": 502176, "duration": 63}
 }
