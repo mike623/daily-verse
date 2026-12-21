@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-20",
+  "chapterVerse": "1:35",
+  "refZh": "路加福音 1:35",
+  "versionZh": "CUNP-神",
+  "quoteZh": "天使回答說：「聖靈要臨到你身上，至高者的能力要蔭庇你，因此所要生的聖者必稱為神的兒子 。」",
+  "refEn": "Luke 1:35",
+  "versionEn": "NIV",
+  "quoteEn": "The angel answered, “The Holy Spirit will come on you, and the power of the Most High will overshadow you. So the holy one to be born will be called the Son of God.”",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/LUK.1.35.CUNP-%E7%A5%9E",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/LUK.1.35.NIV",
+  "snippet": "天使向馬利亞說明她將懷孕生子的事，並稱這孩子為神的兒子。馬利亞接著回應自己願照主的話成就（路加福音 1:38）。",
+  "wordStudy": null,
+  "contextHeading": "天使向馬利亞說明孩子的身分",
+  "contextParagraphs": [
+    "路加福音一章二十六至三十八節記載，加百列奉差遣到拿撒勒，向馬利亞宣告她將懷孕生子。馬利亞詢問事情如何發生，天使以聖靈和至高者的能力回答，並提到她的親屬以利沙伯也懷了孕。",
+    "這段經文把耶穌的身分放在敘事中心，並記下馬利亞的回應：「我是主的使女，情願照你的話成就在我身上」（1:38）。後續故事記載她去探望以利沙伯（1:39–45）；經文沒有說所有人的處境都會因此變得容易。"
+  ],
+  "crossRefs": [
+    {
+      "ref": "路加福音 1:26–38",
+      "note": "完整記載天使向馬利亞報信、她的提問與回應。"
+    },
+    {
+      "ref": "路加福音 1:39–45",
+      "note": "馬利亞探望以利沙伯，兩人彼此問安。"
+    },
+    {
+      "ref": "馬太福音 1:18–25",
+      "note": "馬太以另一段敘事記載耶穌降生前的情況，並引用以賽亞書。"
+    },
+    {
+      "ref": "詩篇 139:13–16",
+      "note": "詩人以受造生命談上帝的認識與看顧，文類與路加敘事不同。"
+    }
+  ],
+  "habits": [
+    {
+      "title": "慢慢讀完報信的段落",
+      "body": "讀路加福音 1:26–38，標出馬利亞的提問、天使的回答和她最後的回應。"
+    },
+    {
+      "title": "先聽再提出幫忙",
+      "body": "若身邊有人正面對懷孕或家庭變化，先問對方想被聆聽還是需要一項具體協助。"
+    },
+    {
+      "title": "留意敘事中的相遇",
+      "body": "接著讀 1:39–45，觀察馬利亞和以利沙伯如何彼此問安，不替經文補上未寫的感受。"
+    }
+  ],
+  "tensions": [
+    {
+      "title": "神聖宣告與個人處境同時存在",
+      "body": "天使宣告耶穌的身分，但經文沒有說馬利亞從此不會遇到困難。"
+    },
+    {
+      "title": "這不是一般懷孕經驗的公式",
+      "body": "路加把耶穌的受孕描述為獨特的神蹟，不應把它當作對其他孕婦經歷的解釋。"
+    },
+    {
+      "title": "信仰支持不取代專業照護",
+      "body": "經文談信仰與回應，沒有提供產前或心理健康醫療建議；有健康疑慮時，向醫師或助產士求助也可以是照顧自己。"
+    }
+  ],
+  "life": [
+    {
+      "angle": "inner",
+      "title": "懷孕期間的心理支持",
+      "body": "NHS 說明，若懷孕影響心理健康，可以尋求幫助，孕期和產後都有心理健康支援。若需要，向助產士或醫師說明狀況也是一個實際起點。",
+      "source": "NHS（nhs.uk），〈Mental health in pregnancy〉",
+      "sourceUrl": "https://www.nhs.uk/pregnancy/mental-health-in-pregnancy-and-after-the-birth/mental-health/"
+    },
+    {
+      "angle": "family",
+      "title": "先聽準父母正在擔心什麼",
+      "body": "NCT 的孕期支持指南建議聆聽孕婦的擔憂與需要，也提到分享擔心可能有幫助。若親友正迎接新生兒，可以先問對方此刻最需要的是聆聽、陪伴，還是實際協助。",
+      "source": "NCT（nct.org.uk），〈Supporting a pregnant woman or person〉",
+      "sourceUrl": "https://www.nct.org.uk/information/pregnancy/wellbeing-and-lifestyle-pregnancy/supporting-pregnant-woman-or-person"
+    },
+    {
+      "angle": "community",
+      "title": "讓準父母有機會認識同伴",
+      "body": "NHS 的孕期課程介紹指出，產前課程可讓準父母認識彼此，建立支持網絡，也有線上課程。可以把這項 NHS 資訊轉給想找同伴的人，讓對方自行判斷是否合適。",
+      "source": "NHS（nhs.uk），〈Antenatal and hypnobirthing classes〉",
+      "sourceUrl": "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/antenatal-and-hypnobirthing-classes/"
+    }
+  ],
+  "audio": {
+    "url": "https://verse.namike.me/audio/2026-12-20-v1.mp3",
+    "bytes": 433631,
+    "duration": 54
+  }
+}
