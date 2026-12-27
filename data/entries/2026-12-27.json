@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-27",
+  "chapterVerse": "27:17",
+  "refZh": "箴言 27:17",
+  "versionZh": "CUNP-神",
+  "quoteZh": "鐵磨鐵，磨出刃來；\n朋友相感也是如此。",
+  "refEn": "Proverbs 27:17",
+  "versionEn": "NIV",
+  "quoteEn": "As iron sharpens iron,\nso one person sharpens another.",
+  "snippet": "箴言用鐵器磨利鐵器的圖像，描寫朋友彼此影響。好的提醒有時讓人更清醒，也可能帶來不舒服；關係中的誠實需要信任、分寸和聆聽。",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/PRO.27.17.CUNP-%E7%A5%9E",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/PRO.27.17.NIV",
+  "wordStudy": null,
+  "contextHeading": "箴言中的友誼與彼此提醒",
+  "contextParagraphs": [
+    "箴言二十七章收錄許多簡短的生活觀察。十七節以鐵磨鐵作比喻，說明朋友會彼此塑造；前後文也談到忠誠的勸戒、朋友的建議，以及遠親近鄰的幫助（27:5–10）。",
+    "這句話沒有說每種批評都可靠，也沒有要求人忍受羞辱或控制。它邀請讀者留意可信任的朋友如何幫助自己成長，也提醒我們用謙和、合宜的方式陪伴別人。"
+  ],
+  "crossRefs": [
+    {
+      "ref": "箴言 27:5–6",
+      "note": "這幾節把坦率的責備和朋友的忠誠放在一起談。"
+    },
+    {
+      "ref": "箴言 27:9",
+      "note": "經文提到朋友真誠的建議帶來喜樂。"
+    },
+    {
+      "ref": "傳道書 4:9–10",
+      "note": "兩人同行可以彼此扶持，在跌倒時幫助對方。"
+    },
+    {
+      "ref": "雅各書 5:16",
+      "note": "雅各勸勉信徒彼此認罪、互相代求。"
+    }
+  ],
+  "habits": [
+    {
+      "title": "聽完再給建議",
+      "body": "找一位你在意的人，先問他最近最掛心的是什麼；聽完再確認對方想要建議、陪伴，或只是有人聽。"
+    },
+    {
+      "title": "接住一個善意提醒",
+      "body": "回想一位可信任的人最近給你的提醒，寫下其中可以實踐的一小步，也記下你仍想釐清的地方。"
+    },
+    {
+      "title": "讓關係保有分寸",
+      "body": "若要提出較難聽的話，先選合適的時間，說明具體觀察並留意對方的回應；遇到羞辱或威脅時，可以向可信任的人求助。"
+    }
+  ],
+  "tensions": [
+    {
+      "title": "坦率需要信任和分寸",
+      "body": "誠實能幫助人成長，但刺傷人的批評不會因為被稱作提醒就變得合宜。說話的人也需要聆聽對方的感受。"
+    },
+    {
+      "title": "朋友不一定總能看清全貌",
+      "body": "親近的人也可能誤解情況或受自己的經驗限制。重要決定可以多聽幾個可靠聲音，再衡量實際處境。"
+    },
+    {
+      "title": "互相扶持不代表隨時有答案",
+      "body": "朋友可以陪伴彼此，卻未必能解決所有難題。承認限制、尋求合適的專業或社區支持，也可能是照顧關係的一部分。"
+    }
+  ],
+  "life": [
+    {
+      "angle": "family",
+      "title": "給關係一段專心聆聽的時間",
+      "body": "Befriending Networks 分享 NHS 志工陪伴病人和家屬的例子，也提到彼此信任需要時間建立。和家人談話時，可以先聽對方怎麼看，再分享自己的想法。",
+      "source": "Befriending Networks（befriending.co.uk），〈Connection is a two-way street – volunteering to help end loneliness〉",
+      "sourceUrl": "https://befriending.co.uk/nhs-volunteering/"
+    },
+    {
+      "angle": "inner",
+      "title": "孤單時找一個安全的開口",
+      "body": "英國心理健康基金會整理了孤單感與求助方式，也指出不同生活處境的人都可能感到孤單。若你最近覺得孤立，可以先向一位信任的人說明近況；若情緒持續影響生活，諮詢醫師或諮商師也可以是自我照顧。",
+      "source": "Mental Health Foundation（mentalhealth.org.uk），〈Loneliness〉",
+      "sourceUrl": "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/loneliness"
+    },
+    {
+      "angle": "community",
+      "title": "從一個小型連結開始",
+      "body": "NHS 的 Every Mind Matters 建議可以和人保持聯絡、加入團體、分享感受，或邀請別人一起參加附近活動。選一項你負擔得來的方式，先問清楚時間和期待，再試著參與。",
+      "source": "NHS Every Mind Matters（nhs.uk），〈Loneliness〉",
+      "sourceUrl": "https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/"
+    }
+  ],
+  "audio": {"url": "https://verse.namike.me/audio/2026-12-27-v1.mp3", "bytes": 379224, "duration": 47}
+}
