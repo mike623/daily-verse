@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-31",
+  "chapterVerse": "5:17",
+  "refZh": "哥林多後書 5:17",
+  "versionZh": "CUNP-神",
+  "quoteZh": "若有人在基督裏，他就是新造的人，舊事已過，都變成新的了。",
+  "refEn": "2 Corinthians 5:17",
+  "versionEn": "NIV",
+  "quoteEn": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
+  "snippet": "保羅在談上帝藉基督使人和好的脈絡中，描述「在基督裏」的新身分。這節帶來盼望，也沒有說人的改變會立刻完成，或過去造成的影響都會自動消失。",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/2CO.5.17.CUNP-%E7%A5%9E",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/2CO.5.17.NIV",
+  "wordStudy": null,
+  "contextHeading": "新創造與和好的使命",
+  "contextParagraphs": [
+    "哥林多後書五章十四至二十一節談基督的愛、人的新眼光，以及上帝藉基督使人與自己和好。第十七節位在這段論述中，「在基督裏」的人被描述為新創造；保羅接著提到和好的職分，讓新生命連到與上帝及他人的關係。",
+    "這段話寫給保羅與哥林多教會關係緊張的處境，整封信也談到受苦、服事和彼此修復。經文宣告新的身分與盼望，沒有提供個人改變的進度表，也沒有說創傷、責任或關係後果會自然消退。"
+  ],
+  "crossRefs": [
+    {
+      "ref": "哥林多後書 5:14–21",
+      "note": "本段把在基督裏的新創造連到上帝使人和好，以及領受和好職分。"
+    },
+    {
+      "ref": "加拉太書 6:15",
+      "note": "保羅用新創造描述信仰群體的更新，並把重點放在生命被上帝更新。"
+    },
+    {
+      "ref": "以弗所書 4:22–24",
+      "note": "作者勸信徒脫去舊人、心意更新，穿上新人，呈現持續實踐的面向。"
+    },
+    {
+      "ref": "羅馬書 6:4",
+      "note": "保羅以基督復活說明信徒可以在新的生命樣式中行走。"
+    }
+  ],
+  "habits": [
+    {
+      "title": "辨認一個正在形成的改變",
+      "body": "寫下一件最近開始學習或修正的小事，也記下它還需要哪些支持與時間。"
+    },
+    {
+      "title": "為一段關係預留對話時間",
+      "body": "挑一個不匆忙的時段，先說明自己的感受和需要，再聽對方怎麼看。"
+    },
+    {
+      "title": "採取一個和好的小步驟",
+      "body": "若合宜且安全，為自己需要承擔的部分道歉，或詢問對方是否願意談談修復的可能。"
+    }
+  ],
+  "tensions": [
+    {
+      "title": "新身分不等於改變立即完成",
+      "body": "基督徒對新生命的盼望，仍會和習慣、困難及反覆拉扯。這節經文沒有給出固定的改變速度。"
+    },
+    {
+      "title": "盼望不會抹去責任",
+      "body": "談新開始時，仍要誠實面對過去造成的傷害，並尊重受影響的人是否願意修復關係。"
+    },
+    {
+      "title": "關係修復需要安全與界線",
+      "body": "和好不代表必須立刻恢復親近。遇到暴力或控制時，先保護安全並尋求可信任的專業協助更合宜。"
+    }
+  ],
+  "life": [
+    {
+      "angle": "inner",
+      "title": "讓困難有被說出來的空間",
+      "body": "Mind 收錄一位作者分享，她透過諮商學習辨認情緒，也逐步向親近的人表達需要。若你正被過去的經驗或情緒困住，可以考慮找可信任的人談談；諮詢醫師或諮商師也可以是自我照顧。",
+      "source": "Mind（mind.org.uk），〈Talking therapy: How a chair changed my life〉",
+      "sourceUrl": "https://www.mind.org.uk/information-support/your-stories/talking-therapy-how-a-chair-changed-my-life/"
+    },
+    {
+      "angle": "family",
+      "title": "為重要的談話選一個合適時段",
+      "body": "英國關係支援機構 Relate 建議伴侶選擇合適的地點與時間，也留出彼此說話和聆聽的空間。若你想改善一段重要關係，可以先約定一段不趕時間的對話；雙方若都願意，再談各自能承擔的下一步。",
+      "source": "Relate（relate.org.uk），〈Five communication hacks for a happy relationship〉",
+      "sourceUrl": "https://www.relate.org.uk/get-help/five-communication-hacks-happy-relationship"
+    },
+    {
+      "angle": "community",
+      "title": "用合適的方式參與鄰里需要",
+      "body": "英國國家志願服務協會 NCVO 提供尋找志願機會的指引，並提醒人先想清楚自己適合的參與方式。若你想回應社區需要，可以先了解團體實際缺什麼，再挑一項時間和能力都負擔得來的服務。",
+      "source": "NCVO（ncvo.org.uk），〈Find a volunteering opportunity〉",
+      "sourceUrl": "https://www.ncvo.org.uk/get-involved/volunteering/opportunities/"
+    }
+  ],
+  "audio": {"url": "https://verse.namike.me/audio/2026-12-31-v1.mp3", "bytes": 410570, "duration": 51}
+}
