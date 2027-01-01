@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "chapterVerse": "43:18–19",
+  "refZh": "以賽亞書 43:18–19",
+  "versionZh": "CUNP-神",
+  "quoteZh": "耶和華如此說：\n你們不要記念從前的事，\n也不要思想古時的事。\n看哪，我要做一件新事；\n如今要發現，你們豈不知道嗎？\n我必在曠野開道路，\n在沙漠開江河。",
+  "refEn": "Isaiah 43:18–19",
+  "versionEn": "NIV",
+  "quoteEn": "“Forget the former things;\ndo not dwell on the past.\nSee, I am doing a new thing!\nNow it springs up; do you not perceive it?\nI am making a way in the wilderness\nand streams in the wasteland.”",
+  "snippet": "以賽亞書描寫上帝向流亡中的以色列人應許帶來新的拯救。這段話鼓勵人留意盼望，也沒有要求受傷的人否認過去，或保證困境會立刻消失。",
+  "linkZh": "https://www.bible.com/zh-TW/bible/46/ISA.43.18-19.CUNP-%E7%A5%9E",
+  "linkEn": "https://www.bible.com/en-GB/bible/111/ISA.43.18-19.NIV",
+  "wordStudy": null,
+  "contextHeading": "在曠野中看見新的路",
+  "contextParagraphs": [
+    "以賽亞書四十三章先以創造主和救贖主的圖像安慰以色列，也回想上帝曾帶領百姓經過海中之路。第十八至十九節接著呼召他們留意上帝正在開展的新事，並用曠野中的道路與沙漠裡的水描寫拯救。",
+    "這段話對身處流亡處境的群體說出盼望，呼應出埃及的記憶，也指向新的帶領。它沒有把過去的苦難說成不重要；今天讀者可以從中得到盼望，同時承認哀傷、變動和等待仍然存在。"
+  ],
+  "crossRefs": [
+    {"ref": "以賽亞書 43:1–7", "note": "上帝稱呼並安慰祂的百姓，說明四十三章的拯救與歸屬脈絡。"},
+    {"ref": "以賽亞書 43:16–21", "note": "前後段落回想海中開路的往事，並描寫曠野中的新路與水。"},
+    {"ref": "出埃及記 14:21–22", "note": "以色列人過海的敘事，提供本段提到水中道路的舊有記憶。"},
+    {"ref": "詩篇 77:19–20", "note": "詩人回想上帝曾在海中開路，也提到祂帶領百姓。"},
+    {"ref": "啟示錄 21:5", "note": "異象中坐寶座者宣告更新萬物，呈現新事盼望的另一處經文。"}
+  ],
+  "habits": [
+    {"title": "記下一個可走的小步驟", "body": "面對變動時，寫下今天能處理的一件事，並把它分成自己做得到的小步。"},
+    {"title": "留意正在出現的幫助", "body": "回想最近一週，有沒有一個人、一項資源或一個選擇，讓眼前稍微有了空間。"},
+    {"title": "找人一起辨認需要", "body": "若困境讓你難以看見下一步，可以找信任的人談談，或詢問社區、教會及專業服務有哪些支持。"}
+  ],
+  "tensions": [
+    {"title": "盼望不會抹去過去", "body": "這段經文沒有要求人否認失去或傷害。記憶可能仍會痛，面對它也可以慢慢來。"},
+    {"title": "新的路可能需要等待", "body": "先知的應許沒有提供每個人困境何時改變的時間表。仍在等待時，疲倦和疑問可以被誠實說出。"},
+    {"title": "求助也是可行的一步", "body": "信仰中的盼望不代表每個人都得獨自承受。若焦慮或低落持續影響生活，諮詢醫師或諮商師也可以是自我照顧。"}
+  ],
+  "life": [
+    {
+      "angle": "inner",
+      "title": "把眼前的事拆成小步",
+      "body": "英國國民保健署建議，面對變動與不確定時，可以先看看自己此刻的感受，再把注意力放回短期、可處理的事情。若焦慮持續影響生活，尋求醫療或心理支持也可以是照顧自己的一步。",
+      "source": "NHS Every Mind Matters（nhs.uk），〈How to deal with change and uncertainty〉",
+      "sourceUrl": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-deal-with-change/"
+    },
+    {
+      "angle": "suffering",
+      "title": "讓哀傷按自己的步調前進",
+      "body": "Mind 提醒，哀傷沒有固定的完成期限，有些人會帶著失去繼續生活，也可能有好日子和難熬的日子。若過去的事仍很沉重，可以先找可信任的人陪伴，或查詢哀傷支援服務。",
+      "source": "Mind（mind.org.uk），〈Grief support and self-care | Bereavement support〉",
+      "sourceUrl": "https://www.mind.org.uk/information-support/guides-to-support-and-services/bereavement/support-and-self-care/"
+    },
+    {
+      "angle": "community",
+      "title": "詢問附近有哪些支援",
+      "body": "GOV.UK 說明，地方議會可能掌握社區支援團體或機構的資訊。若你或身邊的人正在找協助，可以從地方議會的社區資源開始查詢，再依實際需要聯絡合適的團體。",
+      "source": "GOV.UK（gov.uk），〈Find a community support group or organisation〉",
+      "sourceUrl": "https://www.gov.uk/find-a-community-support-group-or-organisation"
+    }
+  ]
+}
